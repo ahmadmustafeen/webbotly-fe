@@ -1,65 +1,123 @@
-import Image from "next/image";
+"use client";
+
+import { MoveUpRight, Star } from 'lucide-react'
+import Image from 'next/image';
+
+const NavItems = [
+  { id: 1, label: "Features", active: true },
+  { id: 2, label: "Integrations", active: true },
+  { id: 3, label: "About", active: true },
+  { id: 4, label: "Pricing", active: true },
+  { id: 4, label: "Contact", active: true },
+]
+
+interface iNavItem {
+  id: number,
+  label: string
+}
+
+const NavItem = ({ id, label }: iNavItem) => {
+  return <p className="text-primary text-base font-semibold">{label}</p>
+}
+
+const Navbar = () => {
+  return <div className="flex justify-between w-11/12 mx-auto py-6 px-8">
+    {/* logo */}
+    <div className="flex justify-center items-center w-fit gap-x-2">
+      <div className="bg-red-700 w-10 h-10 rounded-xl" />
+      <h1 className="text-lg text-primary font-bold">
+        Webbotly
+      </h1>
+    </div>
+
+    <div className="gap-x-10 flex justify-center items-center">
+      {NavItems.map((item, key) => <NavItem {...item} key={key} />)}
+    </div>
+
+    {/* theme toggle button on right */}
+    <div className="flex items-center gap-x-4">
+      <NavItem id={3} label="Log In" />
+      <button className="w-fit px-4 py-2 bg-primary rounded-lg">
+        Start Free Trial
+      </button>
+    </div>
+  </div>
+}
+
+
+const Hero = () => {
+  return <div className="text-black py-14 flex justify-center items-center flex-col">
+    <div className='flex justify-center items-center gap-x-2 border-blue-500 border rounded-full py-1 px-2'>
+      <Star size={14} fill='#FDC800' className='text-yellow-400' />
+      <p className='text-sm'>
+        14 Days Free trial
+      </p>
+    </div>
+    <h2 className="text-[80px] font-semibold w-4/5 tracking-tighter leading-24 text-center">Unlock growth potential <br /> of customer experiences</h2>
+    <h3 className="pt-6 w-1/2 text-center tracking-normal font-light text-xl">
+      Introduce the core value of the AI tools,
+      Emphasising how they function as an intelligent business partner.
+      <br />
+      This section will provide a concise overview.
+    </h3>
+    <div className='flex gap-x-4 pt-12'>
+      <button className='bg-blue-500 px-6 py-4 rounded-lg flex gap-x-3 justify-center items-center'>
+        <p className='font-semibold text-lg text-white'>
+          Get Started
+        </p>
+        <div className='p-1 rounded-lg bg-white'>
+          <MoveUpRight className='text-blue-500' size={18} />
+        </div>
+      </button>
+      <button className='text-blue-500 bg-white border-blue-500 border px-6 py-4 rounded-lg flex gap-x-3 justify-center items-center'>
+        <p className='font-semibold text-lg text-black'>
+          Get Started
+        </p>
+        <div className='p-1 rounded-lg bg-blue-500'>
+          <MoveUpRight className='text-white' size={18} />
+        </div>
+      </button>
+    </div>
+
+  </div>
+}
+
+
+const DashboardVisual = () => {
+  return <div className='w-11/12 mx-auto py-10'>
+    <Image src={'/images/dashboard.png'} alt='Dashboard Image' className='rounded-xl border border-gray-200' height={2000} width={2000} />
+  </div>
+}
+
+
+interface iHeadingWithSub {
+  subHeading: string;
+  heading: string;
+}
+const HeadingWithSub = ({ subHeading, heading }: iHeadingWithSub) => {
+  return <div className='py-4 flex justify-center items-center flex-col'>
+    <h4 className='text-xl text-blue-500 font-light pb-4'>{subHeading}</h4>
+    <h3 className='text-5xl text-black max-w-xl text-center font-semibold'>{heading}</h3>
+  </div>
+}
+
+const HowItWorks = () => {
+  return <div className='h-screen'>
+    <HeadingWithSub
+      heading='Set up Webbotly for your organization in 3 steps.'
+      subHeading='How it works'
+    />
+
+  </div>
+}
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="min-h-screen bg-white font-sans">
+      <Navbar />
+      <Hero />
+      <DashboardVisual />
+      <HowItWorks />
     </div>
   );
 }
