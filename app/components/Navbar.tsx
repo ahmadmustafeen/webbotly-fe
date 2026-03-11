@@ -14,7 +14,7 @@ interface iNavItem {
 
 
 const NavItem = ({ id, label }: iNavItem) => {
-  return <p className="text-primary text-base font-semibold">{label}</p>
+  return <p className="text-gray-900 text-base font-semibold">{label}</p>
 }
 
 const Navbar = () => {
@@ -22,7 +22,7 @@ const Navbar = () => {
     {/* logo */}
     <div className="flex justify-center items-center w-fit gap-x-2">
       <div className="bg-red-700 w-10 h-10 rounded-xl" />
-      <h1 className="text-lg text-primary font-bold">
+      <h1 className="text-lg text-gray-900 font-bold">
         Webbotly
       </h1>
     </div>
@@ -33,8 +33,8 @@ const Navbar = () => {
 
     {/* theme toggle button on right */}
     <div className="flex items-center gap-x-4">
-      <NavItem id={3} label="Log In" />
-      <button className="w-fit px-4 py-2 bg-primary rounded-lg">
+      <p className="text-gray-900 text-base font-semibold">Log In</p>
+      <button className="w-fit px-4 py-2 bg-gray-900 text-white rounded-lg">
         Start Free Trial
       </button>
     </div>

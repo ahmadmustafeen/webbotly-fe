@@ -1,6 +1,7 @@
 "use client";
 
-import { DashboardVisual, Hero, HowItWorks, Navbar } from './components';
+import { DashboardVisual, Hero,  Navbar, HowItWorks, IntegrationsSection, PricingSection, TestimonialsSection, FAQSection, FooterSection } from './components';
+import HeroSection from './components/StartuipSection';
 
 
 export default function Home() {
@@ -9,7 +10,15 @@ export default function Home() {
       <Navbar />
       <Hero />
       <DashboardVisual />
+      
+            <IntegrationsSection/>
+
       <HowItWorks />
+      <HeroSection />
+      <PricingSection />
+      <TestimonialsSection />
+      <FAQSection />
+      <FooterSection />
     </div>
   );
 }
