@@ -1,7 +1,7 @@
 import { MoveUpRight } from "lucide-react";
 import Image from "next/image";
 
-export default function StartupSection() {
+export function StartupSection() {
   return (
     <section className="w-full px-3 sm:px-6 py-4 sm:py-8 bg-white">
       <div className="relative max-w-7xl mx-auto bg-[#2563EB] rounded-2xl overflow-hidden px-6 sm:px-10 lg:px-14 py-8 sm:py-10 lg:py-14 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-0">
