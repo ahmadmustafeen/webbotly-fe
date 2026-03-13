@@ -3,6 +3,7 @@
 import { DashboardVisual, Hero, Navbar, HowItWorks, IntegrationsSection, PricingSection, TestimonialsSection, FAQSection, FooterSection, StartupSection } from './components';
 
 
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-white font-sans">
@@ -17,7 +18,10 @@ export default function Home() {
       <PricingSection />
       <TestimonialsSection />
       <FAQSection />
+     
+
       <FooterSection />
     </div>
   );
 }
+

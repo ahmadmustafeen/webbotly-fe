@@ -1,21 +1,22 @@
 import Link from "next/link";
 
 const NavItems = [
-  { id: 1, label: "Features", active: true },
-  { id: 2, label: "Integrations", active: true },
-  { id: 3, label: "About", active: true },
-  { id: 4, label: "Pricing", active: true },
-  { id: 5, label: "Contact", active: true },
+  { id: 1, label: "Features", href: "/#features", active: true },
+  { id: 2, label: "Integrations", href: "/#integrations", active: true },
+  { id: 3, label: "About", href: "/about", active: true },
+  { id: 4, label: "Pricing", href: "/#pricing", active: true },
+  { id: 5, label: "Contact", href: "/#contact", active: true },
 ]
 
 interface iNavItem {
   id: number,
-  label: string
+  label: string,
+  href: string
 }
 
 
-const NavItem = ({ label }: iNavItem) => {
-  return <p className="text-gray-900 text-base font-semibold">{label}</p>
+const NavItem = ({ label, href }: iNavItem) => {
+  return <Link href={href} className="text-gray-900 text-base font-semibold hover:text-blue-600 transition-colors">{label}</Link>
 }
 
 const Navbar = () => {
@@ -31,6 +32,7 @@ const Navbar = () => {
     <div className="gap-x-10 flex justify-center items-center">
       {NavItems.map((item, key) => <NavItem {...item} key={key} />)}
     </div>
+
 
     {/* theme toggle button on right */}
     <div className="flex items-center gap-x-4">
