@@ -1,51 +1,52 @@
+import Link from "next/link";
 import { Zap, Star } from "lucide-react";
 
 interface FooterColumn {
-  links: string[];
+  links: { label: string; href: string }[];
 }
 
 const footerColumns: FooterColumn[] = [
   {
     links: [
-      "About",
-      "Pricing",
-      "Features",
-      "Integrations",
-      "Career",
-      "Contact",
-      "Contact v2",
+      { label: "About", href: "#" },
+      { label: "Pricing", href: "#" },
+      { label: "Features", href: "#" },
+      { label: "Integrations", href: "#" },
+      { label: "Career", href: "#" },
+      { label: "Contact", href: "#" },
+      { label: "Contact v2", href: "#" },
     ],
   },
   {
     links: [
-      "Shop",
-      "About us",
-      "Careers",
-      "Press",
-      "News",
-      "Media kit",
-      "Contact",
+      { label: "Shop", href: "#" },
+      { label: "About us", href: "#" },
+      { label: "Careers", href: "#" },
+      { label: "Press", href: "#" },
+      { label: "News", href: "#" },
+      { label: "Media kit", href: "#" },
+      { label: "Contact", href: "#" },
     ],
   },
   {
     links: [
-      "Sign",
-      "Sign in v2",
-      "Sign up",
-      "Sign up v2",
-      "Reset password",
-      "Reset password v2",
+      { label: "Sign", href: "#" },
+      { label: "Sign in v2", href: "#" },
+      { label: "Sign up", href: "/sign-up" },
+      { label: "Sign up v2", href: "#" },
+      { label: "Reset password", href: "/forgot-password" },
+      { label: "Reset password v2", href: "#" },
     ],
   },
   {
     links: [
-      "Blog",
-      "Blog detail",
-      "Faq",
-      "404",
-      "Coming Soon",
-      "Terms of service",
-      "Privacy policy",
+      { label: "Blog", href: "#" },
+      { label: "Blog detail", href: "#" },
+      { label: "Faq", href: "#" },
+      { label: "404", href: "#" },
+      { label: "Coming Soon", href: "#" },
+      { label: "Terms of service", href: "/terms-of-use" },
+      { label: "Privacy policy", href: "/privacy-policy" },
     ],
   },
 ];
@@ -53,13 +54,13 @@ const footerColumns: FooterColumn[] = [
 export function FooterSection() {
   return (
     <footer className="w-full bg-white">
-      
+
       <div className="w-full px-6 sm:px-10 lg:px-16 py-16">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-0">
 
-          
+
           <div className="w-full lg:w-[40%] flex flex-col gap-6">
-            
+
             <div className="flex items-center gap-2.5">
               <div className="w-10 h-10 rounded-lg bg-gray-900 flex items-center justify-center">
                 <Zap size={20} className="text-white fill-white" />
@@ -67,12 +68,12 @@ export function FooterSection() {
               <span className="text-xl font-bold text-gray-900">Fixora</span>
             </div>
 
-           
+
             <p className="text-lg text-gray-500 leading-relaxed whitespace-nowrap">
               Build amazing Software Website that create more<br />happy in the world.
             </p>
 
-           
+
             <div className="inline-flex flex-col items-center border border-gray-200 rounded-xl px-5 py-4 w-fit gap-1.5">
               <div className="flex items-center gap-0.5">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -86,18 +87,18 @@ export function FooterSection() {
             </div>
           </div>
 
-         
+
           <div className="w-full lg:w-[60%] grid grid-cols-2 lg:grid-cols-4 gap-8">
             {footerColumns.map((col, colIdx) => (
               <div key={colIdx} className="flex flex-col gap-3.5">
                 {col.links.map((link) => (
-                  <a
-                    key={link}
-                    href="#"
+                  <Link
+                    key={link.label}
+                    href={link.href}
                     className="text-lg font-semibold text-gray-900 hover:text-[#2563eb] transition-colors duration-150"
                   >
-                    {link}
-                  </a>
+                    {link.label}
+                  </Link>
                 ))}
               </div>
             ))}
@@ -106,7 +107,8 @@ export function FooterSection() {
         </div>
       </div>
 
-      
+
+
       <div className="bg-[#daeef8] border-t border-blue-100">
         <div className="w-full px-6 sm:px-10 lg:px-16 py-5 flex items-center justify-center">
           <p className="text-base text-gray-600 text-center">
