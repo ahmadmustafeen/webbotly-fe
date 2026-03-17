@@ -8,29 +8,29 @@ interface FooterColumn {
 const footerColumns: FooterColumn[] = [
   {
     links: [
-      { label: "About", href: "#" },
-      { label: "Pricing", href: "#" },
-      { label: "Features", href: "#" },
-      { label: "Integrations", href: "#" },
+      { label: "About", href: "/about" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Features", href: "/features" },
+      { label: "Integrations", href: "/#integrations" },
       { label: "Career", href: "#" },
-      { label: "Contact", href: "#" },
+      { label: "Contact", href: "/contact" },
       { label: "Contact v2", href: "#" },
     ],
   },
   {
     links: [
       { label: "Shop", href: "#" },
-      { label: "About us", href: "#" },
+      { label: "About us", href: "/about" },
       { label: "Careers", href: "#" },
       { label: "Press", href: "#" },
       { label: "News", href: "#" },
       { label: "Media kit", href: "#" },
-      { label: "Contact", href: "#" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
     links: [
-      { label: "Sign", href: "#" },
+      { label: "Sign In", href: "/sign-in" },
       { label: "Sign in v2", href: "#" },
       { label: "Sign up", href: "/sign-up" },
       { label: "Sign up v2", href: "#" },
@@ -42,7 +42,7 @@ const footerColumns: FooterColumn[] = [
     links: [
       { label: "Blog", href: "#" },
       { label: "Blog detail", href: "#" },
-      { label: "Faq", href: "#" },
+      { label: "Faq", href: "/contact" },
       { label: "404", href: "#" },
       { label: "Coming Soon", href: "#" },
       { label: "Terms of service", href: "/terms-of-use" },

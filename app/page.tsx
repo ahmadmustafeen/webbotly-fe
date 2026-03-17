@@ -9,7 +9,10 @@ export default function Home() {
     <div className="min-h-screen bg-white font-sans">
       <Navbar />
       <Hero />
-      <DashboardVisual />
+      <DashboardVisual 
+        imageSrc="/images/dashboard.png"
+        imageAlt="Dashboard Image"
+      />
 
       <IntegrationsSection />
 

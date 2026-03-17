@@ -1,50 +1,97 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 
 const NavItems = [
-  { id: 1, label: "Features", href: "/#features", active: true },
-  { id: 2, label: "Integrations", href: "/#integrations", active: true },
-  { id: 3, label: "About", href: "/about", active: true },
-  { id: 4, label: "Pricing", href: "/#pricing", active: true },
-  { id: 5, label: "Contact", href: "/#contact", active: true },
+  { id: 1, label: "Features", href: "/features" },
+  { id: 3, label: "About", href: "/about" },
+  { id: 4, label: "Pricing", href: "/pricing" },
+  { id: 5, label: "Contact", href: "/contact" },
 ]
 
-interface iNavItem {
-  id: number,
-  label: string,
-  href: string
-}
-
-
-const NavItem = ({ label, href }: iNavItem) => {
-  return <Link href={href} className="text-gray-900 text-base font-semibold hover:text-blue-600 transition-colors">{label}</Link>
-}
-
 const Navbar = () => {
-  return <div className="flex justify-between w-11/12 mx-auto py-6 px-8">
-    {/* logo */}
-    <Link href="/" className="flex justify-center items-center w-fit gap-x-2">
-      <div className="bg-red-700 w-10 h-10 rounded-xl" />
-      <h1 className="text-lg text-gray-900 font-bold">
-        Webbotly
-      </h1>
-    </Link>
+  const [isOpen, setIsOpen] = useState(false);
 
-    <div className="gap-x-10 flex justify-center items-center">
-      {NavItems.map((item, key) => <NavItem {...item} key={key} />)}
-    </div>
+  return (
+    <nav className="bg-white sticky top-0 z-50">
+      <div className="flex justify-between items-center w-11/12 mx-auto py-6 px-4 md:px-8">
+        {/* logo */}
+        <Link href="/" className="flex justify-center items-center w-fit gap-x-2">
+          <div className="bg-red-700 w-10 h-10 rounded-xl" />
+          <h1 className="text-lg text-gray-900 font-bold">
+            Webbotly
+          </h1>
+        </Link>
 
+        {/* Desktop Nav */}
+        <div className="hidden lg:flex gap-x-10 justify-center items-center">
+          {NavItems.map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              className="text-gray-900 text-base font-semibold hover:text-blue-600 transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
 
-    {/* theme toggle button on right */}
-    <div className="flex items-center gap-x-4">
-      <Link href="/sign-in" className="text-gray-900 text-base font-semibold hover:text-blue-600 transition-colors">
-        Log In
-      </Link>
-      <Link href="/sign-up" className="w-fit px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors">
-        Start Free Trial
-      </Link>
-    </div>
-  </div>
+        {/* Desktop Actions */}
+        <div className="hidden lg:flex items-center gap-x-4">
+          <Link href="/sign-in" className="text-gray-900 text-base font-semibold hover:text-blue-600 transition-colors">
+            Log In
+          </Link>
+          <Link href="/sign-up" className="w-fit px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors font-semibold">
+            Start Free Trial
+          </Link>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <div className="lg:hidden flex items-center">
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="p-2 text-gray-900 hover:text-blue-600 focus:outline-none transition-colors"
+          >
+            {isOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      {isOpen && (
+        <div className="lg:hidden bg-white border-t border-gray-100 py-6 px-8 flex flex-col gap-y-4 shadow-lg absolute w-full left-0">
+          {NavItems.map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              onClick={() => setIsOpen(false)}
+              className="text-gray-900 text-lg font-semibold hover:text-blue-600 transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <div className="pt-4 border-t border-gray-100 flex flex-col gap-4">
+            <Link
+              href="/sign-in"
+              onClick={() => setIsOpen(false)}
+              className="text-gray-900 text-lg font-semibold hover:text-blue-600"
+            >
+              Log In
+            </Link>
+            <Link
+              href="/sign-up"
+              onClick={() => setIsOpen(false)}
+              className="w-full text-center px-4 py-3 bg-gray-900 text-white rounded-lg font-semibold"
+            >
+              Start Free Trial
+            </Link>
+          </div>
+        </div>
+      )}
+    </nav>
+  )
 }
-
 
 export { Navbar }
