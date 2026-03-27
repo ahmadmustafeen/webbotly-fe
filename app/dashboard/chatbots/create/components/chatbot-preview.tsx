@@ -7,6 +7,7 @@ interface ChatbotPreviewProps {
     avatarStyle: string;
     bubbleStyle: string;
     welcomeMessage: string;
+    botName?: string;
 }
 
 export function ChatbotPreview({
@@ -15,6 +16,7 @@ export function ChatbotPreview({
     avatarStyle,
     bubbleStyle,
     welcomeMessage,
+    botName,
 }: ChatbotPreviewProps) {
     const getAvatarRadius = () => {
         switch (avatarStyle) {
@@ -97,7 +99,9 @@ export function ChatbotPreview({
                         W
                     </div>
                     <div>
-                        <h3 className="text-sm font-semibold">Webbotly</h3>
+                        <h3 className="text-sm font-semibold">
+                            {botName || "Webbotly"}
+                        </h3>
                         <p className={`text-xs ${isMinimal ? "opacity-80" : "text-white/80"}`}>Online</p>
                     </div>
                 </div>
@@ -120,7 +124,7 @@ export function ChatbotPreview({
                         className={`flex h-6 w-6 shrink-0 items-center justify-center text-xs font-bold mt-1 transition-all duration-300 ${avatarClass}`}
                         style={isDark ? { backgroundColor: "#334155", color: "#cbd5e1" } : { backgroundColor: "#e2e8f0", color: "#475569" }}
                     >
-                        W
+                        {(botName || "Webbotly").trim().slice(0, 1).toUpperCase()}
                     </div>
                     <div
                         className={`p-3 text-sm shadow-sm border whitespace-pre-line transition-all duration-300 ${getBubbleRadius(false)}`}
