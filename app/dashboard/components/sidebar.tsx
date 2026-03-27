@@ -14,6 +14,7 @@ import {
     X,
     Menu
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface SidebarProps {
     isOpen: boolean;
@@ -34,6 +35,20 @@ const navItems = [
 
 export function Sidebar({ isOpen, onClose, isCollapsed, onToggleCollapse }: SidebarProps) {
     const pathname = usePathname();
+    const router = useRouter();
+
+    const handleLogout = async () => {
+        try {
+            await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/users/logout`, {
+                method: "POST",
+                credentials: "include"
+            });
+            document.cookie = "accessToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+            router.push("/sign-in");
+        } catch (error) {
+            console.error(error);
+        }
+    };
 
     return (
         <>
@@ -97,6 +112,7 @@ export function Sidebar({ isOpen, onClose, isCollapsed, onToggleCollapse }: Side
 
                 <div className="p-4 border-t border-slate-800">
                     <button
+                        onClick={handleLogout}
                         title={isCollapsed ? "Logout" : undefined}
                         className={`group flex w-full items-center rounded-md py-3 text-sm font-medium text-slate-400 transition-all duration-300 hover:bg-[#1E293B] hover:text-white ${isCollapsed ? "justify-center px-0" : "px-3"
                             }`}

@@ -1,6 +1,7 @@
 export * from './Navbar'
 export * from './Hero'
 export * from './DashboardVisual'
+export { ProfileBadge } from './ProfileBadge'
 export * from './HeadingWithSub'
 export * from './HowItWorks'
 export * from './IntegrationsSection'
