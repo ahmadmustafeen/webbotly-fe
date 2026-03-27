@@ -1,41 +1,142 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type Dispatch, type SetStateAction } from "react";
 import { FileText } from "lucide-react";
 
 interface Step2Props {
   onNext: () => void;
   onBack: () => void;
+  urlToCrawl?: string;
+  scanMode?: "single" | "nested" | "full";
+  selectedPageUrls: string[];
+  setSelectedPageUrls: Dispatch<SetStateAction<string[]>>;
+  isProcessing?: boolean;
 }
 
-const dummyPages = [
-  { id: 1, title: "Homepage", url: "https://example.com" },
-  { id: 2, title: "About Us", url: "https://example.com/about" },
-  { id: 3, title: "Products", url: "https://example.com/products" },
-  { id: 4, title: "Services", url: "https://example.com/services" },
-  { id: 5, title: "Contact", url: "https://example.com/contact" },
-  { id: 6, title: "FAQ", url: "https://example.com/faq" },
-  { id: 7, title: "Blog", url: "https://example.com/blog" },
-  { id: 8, title: "Privacy Policy", url: "https://example.com/privacy" },
-];
-
-export function Step2Pages({ onNext, onBack }: Step2Props) {
+export function Step2Pages({
+  onNext,
+  onBack,
+  urlToCrawl,
+  scanMode,
+  selectedPageUrls,
+  setSelectedPageUrls,
+  isProcessing,
+}: Step2Props) {
   const [progress, setProgress] = useState(0);
   const [isCrawling, setIsCrawling] = useState(true);
+  const [pages, setPages] = useState<{ id: number; title: string; url: string }[]>([]);
+  const [didInitSelection, setDidInitSelection] = useState(false);
 
   useEffect(() => {
-    // Simulate crawling progress
+    if (!urlToCrawl) {
+      setIsCrawling(false);
+      return;
+    }
+
+    setDidInitSelection(false);
+
     const interval = setInterval(() => {
       setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setIsCrawling(false);
-          return 100;
-        }
-        return prev + Math.floor(Math.random() * 15) + 5;
+        if (prev >= 95) return prev;
+        return prev + Math.floor(Math.random() * 10) + 1;
       });
-    }, 400);
+    }, 500);
 
-    return () => clearInterval(interval);
-  }, []);
+    const startCrawling = async () => {
+      try {
+        const token = document.cookie
+          .split("; ")
+          .find((row) => row.startsWith("accessToken="))
+          ?.split("=")[1];
+
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/crawler/pages?url=${encodeURIComponent(
+            urlToCrawl
+          )}&mode=${scanMode || "full"}`,
+          {
+            headers: {
+              ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            },
+            credentials: "include",
+          }
+        );
+
+        if (!response.body) return;
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) {
+            setIsCrawling(false);
+            clearInterval(interval);
+            break;
+          }
+
+          buffer += decoder.decode(value, { stream: true });
+          const parts = buffer.split("\n\n");
+          buffer = parts.pop() || "";
+
+          for (const part of parts) {
+            if (part.includes("event: error")) {
+              setIsCrawling(false);
+              clearInterval(interval);
+              return;
+            }
+            if (part.includes("event: done")) {
+              setIsCrawling(false);
+              setProgress(100);
+              clearInterval(interval);
+              return;
+            }
+
+            if (part.startsWith("data: ")) {
+              try {
+                const jsonStr = part.replace("data: ", "").trim();
+                const newUrls: { urls: string[] } = JSON.parse(jsonStr);
+
+                if (newUrls.urls) {
+                  setPages((prev) => {
+                    const existingUrls = new Set(prev.map((p) => p.url));
+                    const added: typeof prev = [];
+                    let lastId = prev.length > 0 ? Math.max(...prev.map((p) => p.id)) : 0;
+
+                    newUrls.urls.forEach((u) => {
+                      if (!existingUrls.has(u)) {
+                        added.push({ id: ++lastId, title: "Crawled Page", url: u });
+                        existingUrls.add(u);
+                      }
+                    });
+
+                    return [...prev, ...added];
+                  });
+                }
+              } catch (e) { }
+            }
+          }
+        }
+      } catch (err) {
+        setIsCrawling(false);
+        clearInterval(interval);
+      }
+    };
+
+    startCrawling();
+
+    return () => {
+      clearInterval(interval);
+    };
+  }, [urlToCrawl]);
+
+  useEffect(() => {
+    if (isCrawling) return;
+    if (!pages.length) return;
+    if (didInitSelection) return;
+    if (selectedPageUrls.length > 0) return;
+
+    setSelectedPageUrls(pages.map((p) => p.url));
+    setDidInitSelection(true);
+  }, [didInitSelection, isCrawling, pages, selectedPageUrls.length, setSelectedPageUrls]);
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
@@ -56,7 +157,7 @@ export function Step2Pages({ onNext, onBack }: Step2Props) {
 
       <div className="mb-6">
         <p className="text-sm font-medium text-slate-700">
-          {isCrawling ? "Scanning for pages..." : "8 of 8 pages selected"}
+          {isCrawling ? "Scanning for pages..." : `${pages.length} pages found`}
         </p>
       </div>
 
@@ -77,7 +178,7 @@ export function Step2Pages({ onNext, onBack }: Step2Props) {
                 </div>
               </div>
             ))
-            : dummyPages.map((page) => (
+            : pages.map((page) => (
               <div
                 key={page.id}
                 className="flex items-center justify-between rounded-lg border-2 border-[#0B132B] p-4 transition-all animate-in fade-in zoom-in-95 duration-300"
@@ -92,7 +193,20 @@ export function Step2Pages({ onNext, onBack }: Step2Props) {
                   </div>
                 </div>
                 <label className="relative inline-flex cursor-pointer items-center shrink-0">
-                  <input type="checkbox" className="peer sr-only" defaultChecked />
+                  <input
+                    type="checkbox"
+                    className="peer sr-only"
+                    checked={selectedPageUrls.includes(page.url)}
+                    onChange={(e) => {
+                      const checked = e.target.checked;
+                      setSelectedPageUrls((prev) => {
+                        const set = new Set(prev);
+                        if (checked) set.add(page.url);
+                        else set.delete(page.url);
+                        return Array.from(set);
+                      });
+                    }}
+                  />
                   <div className="h-6 w-11 rounded-full bg-slate-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-[#0B132B] peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none"></div>
                 </label>
               </div>
@@ -109,16 +223,17 @@ export function Step2Pages({ onNext, onBack }: Step2Props) {
         </button>
         <button
           onClick={onNext}
-          disabled={isCrawling}
+          disabled={isCrawling || isProcessing}
           className={`rounded-lg px-6 py-2.5 font-medium text-white transition-colors ${isCrawling ? "bg-slate-300 cursor-not-allowed" : "bg-[#0B132B] hover:bg-[#1E293B]"
             }`}
         >
-          Continue
+          {isProcessing ? "Processing..." : "Continue"}
         </button>
       </div>
 
-      <style dangerouslySetInnerHTML={{
-        __html: `
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         .custom-scrollbar::-webkit-scrollbar {
           width: 6px;
         }
@@ -133,7 +248,10 @@ export function Step2Pages({ onNext, onBack }: Step2Props) {
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
           background: #94a3b8;
         }
-      `}} />
+      `,
+        }}
+      />
     </div >
   );
 }
+

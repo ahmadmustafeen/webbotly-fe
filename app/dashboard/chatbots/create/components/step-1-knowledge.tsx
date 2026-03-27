@@ -2,9 +2,23 @@ import { Globe, UploadCloud } from "lucide-react";
 
 interface Step1Props {
     onNext: () => void;
+    url?: string;
+    setUrl?: (url: string) => void;
+    scanMode?: "single" | "nested" | "full";
+    setScanMode?: (mode: "single" | "nested" | "full") => void;
+    chatbotName?: string;
+    setChatbotName?: (name: string) => void;
 }
 
-export function Step1Knowledge({ onNext }: Step1Props) {
+export function Step1Knowledge({
+    onNext,
+    url,
+    setUrl,
+    scanMode,
+    setScanMode,
+    chatbotName,
+    setChatbotName,
+}: Step1Props) {
     return (
         <div className="rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
             <div className="mb-8">
@@ -16,21 +30,38 @@ export function Step1Knowledge({ onNext }: Step1Props) {
                     <input
                         type="text"
                         placeholder="https://example.com"
+                        value={url || ""}
+                        onChange={(e) => setUrl?.(e.target.value)}
                         className="block w-full rounded-lg border border-slate-200 py-3 pl-11 pr-4 text-slate-900 placeholder-slate-400 outline-none transition-all focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
                     />
                 </div>
             </div>
 
             <div className="mb-10">
+                <label className="mb-2 block font-medium text-slate-900">
+                    Chatbot name
+                </label>
+                <input
+                    type="text"
+                    placeholder="Chatbot 1"
+                    value={chatbotName || ""}
+                    onChange={(e) => setChatbotName?.(e.target.value)}
+                    className="block w-full rounded-lg border border-slate-200 py-3 px-4 text-slate-900 placeholder-slate-400 outline-none transition-all focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
+                />
+            </div>
+
+            <div className="mb-10">
                 <label className="mb-4 block font-medium text-slate-900">Select scanning option</label>
                 <div className="space-y-3">
-                    <label className="flex cursor-pointer rounded-lg border-2 border-[#0B132B] bg-[#F8FAFC] p-4 transition-all">
+                    <label className={`flex cursor-pointer rounded-lg border-2 p-4 transition-all ${scanMode === "single" ? "border-[#0B132B] bg-[#F8FAFC]" : "border-slate-200 bg-white hover:bg-slate-50"}`}>
                         <div className="flex h-5 items-center">
                             <input
                                 type="radio"
                                 name="scan-option"
+                                value="single"
+                                checked={scanMode === "single"}
+                                onChange={() => setScanMode?.("single")}
                                 className="h-4 w-4 border-slate-300 text-[#0B132B] focus:ring-[#0B132B] accent-[#0B132B]"
-                                defaultChecked
                             />
                         </div>
                         <div className="ml-3">
@@ -39,11 +70,14 @@ export function Step1Knowledge({ onNext }: Step1Props) {
                         </div>
                     </label>
 
-                    <label className="flex cursor-pointer rounded-lg border border-slate-200 bg-white p-4 transition-all hover:bg-slate-50">
+                    <label className={`flex cursor-pointer rounded-lg border-2 p-4 transition-all ${scanMode === "nested" ? "border-[#0B132B] bg-[#F8FAFC]" : "border-slate-200 bg-white hover:bg-slate-50"}`}>
                         <div className="flex h-5 items-center">
                             <input
                                 type="radio"
                                 name="scan-option"
+                                value="nested"
+                                checked={scanMode === "nested"}
+                                onChange={() => setScanMode?.("nested")}
                                 className="h-4 w-4 border-slate-300 text-[#0B132B] focus:ring-[#0B132B] accent-[#0B132B]"
                             />
                         </div>
@@ -53,11 +87,14 @@ export function Step1Knowledge({ onNext }: Step1Props) {
                         </div>
                     </label>
 
-                    <label className="flex cursor-pointer rounded-lg border border-slate-200 bg-white p-4 transition-all hover:bg-slate-50">
+                    <label className={`flex cursor-pointer rounded-lg border-2 p-4 transition-all ${scanMode === "full" ? "border-[#0B132B] bg-[#F8FAFC]" : "border-slate-200 bg-white hover:bg-slate-50"}`}>
                         <div className="flex h-5 items-center">
                             <input
                                 type="radio"
                                 name="scan-option"
+                                value="full"
+                                checked={scanMode === "full"}
+                                onChange={() => setScanMode?.("full")}
                                 className="h-4 w-4 border-slate-300 text-[#0B132B] focus:ring-[#0B132B] accent-[#0B132B]"
                             />
                         </div>
@@ -104,3 +141,4 @@ export function Step1Knowledge({ onNext }: Step1Props) {
         </div>
     );
 }
+
