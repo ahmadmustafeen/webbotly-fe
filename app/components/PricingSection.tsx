@@ -16,46 +16,48 @@ interface PricingPlan {
 
 const plans: PricingPlan[] = [
   {
-    name: "Starter plan",
-    price: 199,
-    description: "Perfect to get started with Fixora",
+    name: "Starter Plan",
+    price: 5,
+    description: "Perfect for small websites getting started with AI chatbots.",
     highlighted: false,
     features: [
-      { text: "Access to all basic features" },
-      { text: "Basic reporting and analytics" },
-      { text: "Up to 10 individual users" },
-      { text: "20 GB individual data each user" },
+      { text: "1 chatbot" },
+      { text: "Up to 1,000 monthly messages" },
+      { text: "Website data training" },
+      { text: "Content customization" },
+      { text: "Embed on any website" },
     ],
   },
   {
-    name: "Premium plan",
-    price: 299,
-    description: "For freelancers and their clients.",
+    name: "Pro Plan",
+    price: 12,
+    description: "Ideal for growing businesses that need more power and flexibility.",
     highlighted: true,
-    badge: "Best value",
+    badge: "Best Value",
     features: [
-      { text: "200+ integrations" },
-      { text: "Advanced reporting and analytics" },
-      { text: "Up to 20 individual users" },
-      { text: "40GB individual data each user" },
-      { text: "Priority chat and email support" },
-      { text: "Advanced task management" },
+      { text: "3 chatbots" },
+      { text: "Up to 5,000 monthly messages per chatbot" },
+      { text: "Advanced customization & branding" },
+      { text: "Integrations (WordPress, Webflow, etc.)" },
+      { text: "Priority support" },
+      { text: "Analytics & insights" },
     ],
   },
   {
-    name: "Business plan",
-    price: 799,
-    description: "for larger teams and enterprises",
+    name: "Business Plan",
+    price: 50,
+    description: "Built for teams and high-traffic websites.",
     highlighted: false,
     features: [
-      { text: "Advanced custom fields" },
-      { text: "Audit log and data history" },
-      { text: "Unlimited individual users" },
-      { text: "Unlimited individual data" },
+      { text: "Unlimited chatbots" },
+      { text: "Unlimited monthly messages" },
+      { text: "Custom integrations & API access" },
+      { text: "Team collaboration" },
+      { text: "Dedicated support" },
+      { text: "Advanced analytics & reporting" },
     ],
   },
 ];
-
 export function PricingSection() {
   return (
     <section
@@ -80,23 +82,22 @@ export function PricingSection() {
       <div className="text-center mb-16 relative z-10">
         <HeadingWithSub
           subHeading="Pricing"
-          heading="Pricing Plans for Financial Planning."
+          heading="Pricing Plans for Every Business"
         />
         <p className="text-gray-600 max-w-xl mx-auto text-base sm:text-lg leading-relaxed mt-5">
-          We&apos;ve designed our solutions to support every stage of your
-          growth. With us, launching a SaaS showcase is faster and easier than
-          ever.
+          Choose a plan that fits your needs at every stage of growth. 
+          Our flexible pricing makes it easy to launch, scale, and get the most out of your AI chatbot—quickly and effortlessly.
         </p>
       </div>
 
       {/* cards */}
-      <div className="max-w-[1350px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-start relative z-10">
+      <div className="max-w-337.5 mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-start relative z-10">
         {plans.map((plan) => (
           <div
             key={plan.name}
             className={`relative rounded-2xl p-10 flex flex-col gap-7 ${plan.highlighted
                 ? "bg-[#2563eb] text-white shadow-2xl md:-mt-8 md:pb-20"
-                : "bg-white text-gray-900 shadow-md min-h-[600px]"
+                : "bg-white text-gray-900 shadow-md min-h-150"
               }`}
           >
             {/* badge */}
@@ -124,7 +125,7 @@ export function PricingSection() {
                   }`}
               >
                 ${plan.price}
-                <span className="text-4xl  sm:5xl font-large "> /mth</span>
+                <span className="text-4xl  sm:5xl font-large "> / month</span>
               </p>
               <p
                 className={`mt-3 text-lg  ${plan.highlighted ? "text-blue-200" : "text-gray-500"
@@ -168,7 +169,7 @@ export function PricingSection() {
                   : "bg-[#2563eb] text-white hover:bg-blue-700"
                 }`}
             >
-              Choose a plan
+              Continue
             </button>
           </div>
         ))}

@@ -9,70 +9,33 @@ interface Integration {
 
 const integrations: Integration[] = [
   {
-    name: "Mailchimp",
+    name: "Next.js",
     bgColor: "bg-amber-50",
-    icon: "🐵",
-    imageUrl: "/svg/mailchimp.svg",
+    icon: "",
+    imageUrl: "/techs/nextjs.webp",
   },
   {
-    name: "Meister",
+    name: "React Js",
     bgColor: "bg-blue-50",
     icon: "M",
-    imageUrl: "svg/marvel.svg",
+    imageUrl: "/techs/reactjs.png",
   },
   {
-    name: "Slack",
+    name: "Wordpress",
     bgColor: "bg-purple-50",
     icon: "#",
-    imageUrl: "/svg/slack.svg",
+    imageUrl: "/techs/wordpress.png",
   },
   {
-    name: "PlayStation",
+    name: "Shopify",
     bgColor: "bg-blue-50",
     icon: "PS",
-    imageUrl: "/svg/playstation.svg",
-  },
-  {
-    name: "Sketch",
-    bgColor: "bg-amber-50",
-    icon: "S",
-    imageUrl: "/svg/sketch.svg",
-  },
-  {
-    name: "Swift",
-    bgColor: "bg-orange-50",
-    icon: "S",
-    imageUrl: "/svg/swift.svg",
-  },
-  {
-    name: "Jira",
-    bgColor: "bg-blue-50",
-    icon: "I",
-    imageUrl: "/svg/jira_ops.svg",
-  },
-  {
-    name: "Figma",
-    bgColor: "bg-purple-50",
-    icon: "F",
-    imageUrl: "/svg/figma.svg",
-  },
-  {
-    name: "Xbox",
-    bgColor: "bg-green-50",
-    icon: "X",
-    imageUrl: "/svg/xbox.svg",
-  },
-  {
-    name: "Foursquare",
-    bgColor: "bg-pink-50",
-    icon: "4",
-    imageUrl: "/svg/foursquare.svg",
+    imageUrl: "/techs/shopify.svg",
   },
 ];
 
 export function IntegrationsSection() {
   const row1 = integrations.slice(0, 6);
-  const row2 = integrations.slice(6, 10);
 
   return (
     <section
@@ -80,7 +43,7 @@ export function IntegrationsSection() {
       style={{ background: "linear-gradient(180deg, #daeef8 0%, #edf6fb 60%, #f5fbff 100%)" }}
     >
 
-      
+
       <div className="absolute top-0 right-0 w-64 h-64 hidden lg:block pointer-events-none z-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -90,7 +53,7 @@ export function IntegrationsSection() {
         />
       </div>
 
-      
+
       <div className="absolute bottom-0 right-0 w-64 h-64 hidden lg:block pointer-events-none z-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -100,7 +63,7 @@ export function IntegrationsSection() {
         />
       </div>
 
-      
+
       <div className="absolute bottom-0 left-10 w-64 h-64 hidden lg:block pointer-events-none z-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -110,23 +73,21 @@ export function IntegrationsSection() {
         />
       </div>
 
-     
+
       <div className="text-center mb-14 relative z-10">
         <HeadingWithSub
           subHeading="Unified workflow"
-          heading="Seamless Third-Party Tool Integration"
+          heading="Seamless Website Integration"
         />
         <p className="text-gray-600 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed mt-5">
-          Enhance your productivity by integrating the tools you already use
-          with our AI platform. Our seamless third-party integrations allow you
-          to connect popular apps and services, ensuring a smooth and efficient
-          workflow.
+          Easily integrate our AI chatbot into any platform—custom-built websites, web builders, or WordPress.
+          No matter your setup, it fits right in, delivering a smooth, consistent experience while enhancing engagement and automating support.
         </p>
       </div>
 
-      
+
       <div className="max-w-4xl mx-auto flex flex-col items-center gap-4 relative z-10">
-        
+
         <div className="flex flex-wrap justify-center gap-4">
           {row1.map((tool) => (
             <div
@@ -151,30 +112,6 @@ export function IntegrationsSection() {
           ))}
         </div>
 
-       
-        <div className="flex flex-wrap justify-center gap-4">
-          {row2.map((tool) => (
-            <div
-              key={tool.name}
-              className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white shadow-sm border border-white/60 flex items-center justify-center p-4 hover:shadow-md transition-shadow duration-200"
-              title={tool.name}
-            >
-              <img
-                src={tool.imageUrl}
-                alt={tool.name}
-                className="w-full h-full object-contain"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  target.style.display = "none";
-                  const parent = target.parentElement;
-                  if (parent) {
-                    parent.innerHTML = `<span class="text-2xl font-bold text-[#2563eb]">${tool.icon}</span>`;
-                  }
-                }}
-              />
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

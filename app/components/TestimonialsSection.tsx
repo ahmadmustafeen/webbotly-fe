@@ -18,7 +18,7 @@ const testimonials: Testimonial[] = [
     companyIcon: "M",
     rating: 5,
     quote:
-      "Fixora has become an essential part of our design process. It speeds up our workflow and ensures every project starts with a solid foundation.",
+      "The AI chatbot transformed how we handle customer queries. It reduced our support workload and improved response times instantly.",
     author: "Ammar Foley",
     role: "COO, OdeaoLabs",
     avatarInitials: "AF",
@@ -29,55 +29,22 @@ const testimonials: Testimonial[] = [
     companyIcon: "W",
     rating: 5,
     quote:
-      "Fixora has become an essential part of our design process. It speeds up our workflow and ensures every project starts with a solid foundation.",
+      "We integrated webbotly into our website in minutes. It engages visitors 24/7 and has significantly boosted our conversions.",
     author: "John Zellers",
     role: "Engineering Manager",
     avatarInitials: "JZ",
     avatarColor: "bg-blue-100 text-blue-700",
   },
   {
-    company: "Nietzsche",
-    companyIcon: "N",
-    rating: 5,
-    quote:
-      "Every project starts with Fixora, and it made a huge difference in our output. Its a game-changer for our design team.",
-    author: "André Garcia",
-    role: "Product Manager",
-    avatarInitials: "AG",
-    avatarColor: "bg-amber-100 text-amber-700",
-  },
-  {
     company: "Ikigai Labs",
     companyIcon: "I",
     rating: 5,
     quote:
-      "Fixora has become an essential part of our design process. It speeds up our workflow and ensures every project starts with a solid foundation.",
+      "The customization and ease of use are outstanding. It feels like having a smart assistant handling our customer interactions.",
     author: "Sara Kim",
     role: "Head of Design",
     avatarInitials: "SK",
     avatarColor: "bg-purple-100 text-purple-700",
-  },
-  {
-    company: "Nietzsche",
-    companyIcon: "N",
-    rating: 5,
-    quote:
-      "Every project starts with Fixora, and it made a huge difference in our output. Its a game-changer for our design team.",
-    author: "Carlos Mendez",
-    role: "CTO, NetzGroup",
-    avatarInitials: "CM",
-    avatarColor: "bg-green-100 text-green-700",
-  },
-  {
-    company: "Ikigai Labs",
-    companyIcon: "I",
-    rating: 5,
-    quote:
-      "Fixora has become an essential part of our design process. It speeds up our workflow and ensures every project starts with a solid foundation.",
-    author: "Liu Wei",
-    role: "Senior Engineer",
-    avatarInitials: "LW",
-    avatarColor: "bg-indigo-100 text-indigo-700",
   },
 ];
 
@@ -105,37 +72,38 @@ function CompanyBadge({ name, icon }: { name: string; icon: string }) {
 export function TestimonialsSection() {
   return (
     <section className="w-full bg-white px-4 py-20 sm:px-6 lg:px-8">
-    
+
       <div className="text-center mb-14">
         <HeadingWithSub
-          subHeading="Rated 4.9/5 by over 1000 users"
-          heading="See what others are saying."
+          subHeading="Rated 4.9/5 by 1,000+ businesses"
+          heading="Trusted by teams worldwide"
         />
         <p className="text-gray-600 max-w-xl mx-auto text-base sm:text-lg leading-relaxed mt-5">
-          From startups to scale-ups, our solutions have earned praise for
-          making SaaS showcases simpler, faster, and more effective.
+          From startups to growing businesses, our AI chatbot is helping teams
+          automate support, engage customers, and drive better results—faster and
+          more efficiently.
         </p>
       </div>
 
-     
-      <div className="max-w-[1250px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div className="max-w-312.5 mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {testimonials.map((t, idx) => (
           <div
             key={idx}
             className="bg-white border border-gray-200 rounded-2xl p-8 flex flex-col gap-5 shadow-sm hover:shadow-md transition-shadow duration-200"
           >
-            
+
             <div className="flex items-center justify-between">
               <CompanyBadge name={t.company} icon={t.companyIcon} />
               <StarRating count={t.rating} />
             </div>
 
-            
+
             <p className="text-gray-700 text-lg sm:text-xl leading-relaxed flex-1">
               {t.quote}
             </p>
 
-            
+
             <div className="flex items-center gap-3 mt-auto pt-3 border-t border-gray-100">
               <div
                 className={`w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${t.avatarColor}`}

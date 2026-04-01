@@ -17,16 +17,16 @@ export function StartupSection() {
 
         <div className="flex flex-col gap-3 sm:gap-4 z-10 w-full lg:max-w-lg text-left items-start">
           <p className="text-white/80 text-base sm:text-lg lg:text-xl font-semibold">
-            We are here to help you.
+            Smart AI for your business
           </p>
-          <h1 className="text-white font-bold leading-[1.0] tracking-tighter
+          <h1 className="text-white font-bold leading-none tracking-tighter
             text-[38px] sm:text-[50px] md:text-[58px] lg:text-[72px]
             whitespace-nowrap">
-            Build your startup<br />or saas website<br />fast
+            Build and deploy<br />your AI chatbot<br />in minutes.
           </h1>
           <button className='text-blue-500 bg-white border-blue-500 border px-6 py-4 rounded-lg flex gap-x-3 justify-center items-center'>
             <p className='font-semibold text-lg text-blue-600'>
-              Contact Us
+              Get Started
             </p>
             <div className='p-1 rounded-lg bg-blue-500'>
               <MoveUpRight className='text-white' size={18} />

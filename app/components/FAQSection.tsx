@@ -11,29 +11,29 @@ interface FAQItem {
 
 const faqs: FAQItem[] = [
   {
-    question: "Do I need to know about how to code?",
+    question: "Do I need coding skills to use the chatbot?",
     answer:
-      "Yes, you need to have a fair amount of knowledge in dealing with HTML/CSS as well as JavaScript in order to be able to use Fixora.",
+      "No coding skills are required. Our AI chatbot can be integrated into your website with simple copy-and-paste instructions, making it easy for anyone to set up.",
   },
   {
-    question: "Can I use it for commercial projects?",
+    question: "Can I use the chatbot for commercial projects?",
     answer:
-      "Absolutely! Fixora is designed for both personal and commercial use. Once you purchase a license, you can use it across all your commercial projects without any additional fees.",
+      "Yes! Once you subscribe to a plan, you can use the chatbot across any of your commercial websites or services without extra fees.",
   },
   {
-    question: "Can I use it for multiple projects?",
+    question: "Can I use the chatbot for multiple websites?",
     answer:
-      "Yes, depending on your plan, you can use Fixora across multiple projects. Our Business plan includes unlimited project usage, making it ideal for agencies and growing teams.",
+      "Absolutely. Depending on your plan, you can deploy the chatbot on multiple websites. Our Business plan offers unlimited website integrations, perfect for agencies and larger teams.",
   },
   {
-    question: "Can I use this to create and sell a product?",
+    question: "Can I create and sell products using the chatbot?",
     answer:
-      "You can use Fixora to build and sell your own products and services. However, you may not resell or redistribute Fixora itself as a standalone product.",
+      "Yes, you can use the chatbot to enhance or sell your own products and services. However, the chatbot itself cannot be resold or redistributed as a standalone product.",
   },
   {
     question: "What is your refund policy?",
     answer:
-      "We offer a 30-day money-back guarantee. If you're not satisfied with Fixora for any reason within 30 days of purchase, contact our support team and we'll issue a full refund.",
+      "We offer a 30-day money-back guarantee. If the chatbot doesn’t meet your needs within 30 days of purchase, contact our support team for a full refund.",
   },
 ];
 
@@ -41,15 +41,15 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="w-full px-4 py-20 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, #daeef8 0%, #edf6fb 60%, #f5fbff 100%)"}}>
+    <section className="w-full px-4 py-20 sm:px-6 lg:px-8" style={{ background: "linear-gradient(180deg, #daeef8 0%, #edf6fb 60%, #f5fbff 100%)" }}>
       {/* Header */}
       <div className="text-center mb-14">
-        <HeadingWithSub 
+        <HeadingWithSub
           subHeading="Faq"
           heading="Frequently asked questions"
         />
         <p className="text-gray-600 text-lg sm:text-xl mt-5">
-          Everything we need to know about fixora software.
+          Based on relevant queries.
         </p>
       </div>
 

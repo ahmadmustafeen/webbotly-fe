@@ -9,15 +9,14 @@ const Hero = () => {
                 14 Days Free trial
             </p>
         </div>
-        <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[80px] font-semibold w-full lg:w-4/5 tracking-tighter leading-tight lg:leading-24 text-center">Unlock growth potential <br className="hidden md:block" /> of customer experiences</h2>
+        <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[80px] font-semibold w-full lg:w-4/5 tracking-tighter leading-tight lg:leading-24 text-center">AI Chatbot for  <br className="hidden md:block" /> Your Business Website</h2>
         <h3 className="pt-6 w-full lg:w-1/2 text-center tracking-normal font-light text-xl">
-            Introduce the core value of the AI tools,
-            Emphasising how they function as an intelligent business partner.
-            <br />
-            This section will provide a concise overview.
+            Turn your website into a 24/7 intelligent assistant. 
+            Our AI chatbot engages visitors, answers questions, 
+            and guides them toward the right actions—boosting conversions and streamlining support effortlessly.
         </h3>
         <div className='flex flex-col sm:flex-row gap-4 pt-12 items-center'>
-            <button className='bg-blue-500 px-6 py-4 rounded-lg flex gap-x-3 justify-center items-center w-full sm:w-auto'>
+            <button className='bg-blue-500 cursor-pointer px-6 py-4 rounded-lg flex gap-x-3 justify-center items-center w-full sm:w-auto'>
                 <p className='font-semibold text-lg text-white'>
                     Get Started
                 </p>
@@ -25,9 +24,9 @@ const Hero = () => {
                     <MoveUpRight className='text-blue-500' size={18} />
                 </div>
             </button>
-            <button className='text-blue-500 bg-white border-blue-500 border px-6 py-4 rounded-lg flex gap-x-3 justify-center items-center w-full sm:w-auto'>
+            <button className='text-blue-500 bg-white cursor-pointer border-blue-500 border px-6 py-4 rounded-lg flex gap-x-3 justify-center items-center w-full sm:w-auto'>
                 <p className='font-semibold text-lg text-black'>
-                    Get Started
+                    Learn More
                 </p>
                 <div className='p-1 rounded-lg bg-blue-500'>
                     <MoveUpRight className='text-white' size={18} />

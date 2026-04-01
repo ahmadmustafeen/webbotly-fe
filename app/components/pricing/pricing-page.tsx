@@ -136,7 +136,7 @@ const PricingPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex justify-end max-w-[1200px] mx-auto mb-6 pr-1">
+      <div className="flex justify-end max-w-300 mx-auto mb-6 pr-1">
         <div className="relative">
           <div className="absolute -top-8 -right-2 flex items-center gap-1">
             <Image src="/arrow-icon.svg" alt="arrow" width={28} height={18} />
@@ -161,7 +161,7 @@ const PricingPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row gap-10">
+      <div className="max-w-300 mx-auto flex flex-col md:flex-row gap-10">
         {plans.map((plan) => (
           <PricingCard key={plan.name} plan={plan} isYearly={isYearly} />
         ))}
