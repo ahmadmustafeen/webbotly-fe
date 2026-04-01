@@ -16,7 +16,7 @@ const footerColumns: FooterColumn[] = [
   {
     links: [
       { label: "About us", href: "/about" },
-      { label: "Contact", href: "/contact" },
+      // { label: "Contact", href: "/contact" },
     ],
   },
   {
@@ -27,7 +27,7 @@ const footerColumns: FooterColumn[] = [
   },
   {
     links: [
-      { label: "Faq", href: "/contact" },
+      // { label: "Faq", href: "/faq" },
       { label: "Terms of service", href: "/terms-of-use" },
       { label: "Privacy policy", href: "/privacy-policy" },
     ],
@@ -45,7 +45,7 @@ export function FooterSection() {
           <div className="w-full lg:w-[40%] flex flex-col gap-6">
 
             <div className="flex items-center gap-2.5">
-              <Image src={"/images/src/logo-with-title3.png"} alt="webbotly" width={200} height={100} />
+              <Image src={"/images/src/logo-with-title.png"} alt="webbotly" width={200} height={100} />
             </div>
 
 

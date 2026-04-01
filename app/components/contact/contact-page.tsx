@@ -90,24 +90,24 @@ const ContactForm: React.FC = () => {
 
 const TestimonialCard: React.FC = () => (
   <div className="absolute bottom-16 left-20 right-10 text-white">
-    <p className="text-2xl font-medium leading-snug mb-4 max-w-[400px]">
+    {/* <p className="text-2xl font-medium leading-snug mb-4 max-w-[400px]">
       &ldquo;This software simplifies the website building process, making it a
       breeze to manage our online presence.&rdquo;
     </p>
     <p className="text-xl font-semibold">David Larry</p>
-    <p className="text-lg text-white/70">Founder &amp; CEO</p>
+    <p className="text-lg text-white/70">Founder &amp; CEO</p> */}
   </div>
 );
 
 const ContactCard: React.FC = () => (
   <div className="w-full bg-gray-50 rounded-2xl overflow-hidden shadow-sm border border-gray-200 flex flex-col md:flex-row min-h-[520px]">
-    <div className="relative w-full md:w-1/2 min-h-[360px] md:min-h-full flex-shrink-0 order-2 md:order-1">
+    <div className="relative w-full md:w-1/2 min-h-90 md:min-h-full order-2 md:order-1">
       <img
-        src="/hero-contact.jpg"
+        src="/login.webp"
         alt="Person on phone at desk"
         className="absolute inset-0 w-full h-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent" />
       <TestimonialCard />
     </div>
 
@@ -133,7 +133,7 @@ const ContactPage: React.FC = () => (
       </p>
     </div>
 
-    <div className="w-full max-w-[1400px] mx-auto px-4 md:px-10">
+    <div className="w-full max-w-350 mx-auto px-4 md:px-10">
       <ContactCard />
     </div>
   </main>

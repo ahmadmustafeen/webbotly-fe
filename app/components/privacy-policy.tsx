@@ -1,15 +1,8 @@
-import Breadcrumb from "@/app/components/breadcrumb";
 import { privacyData } from "@/app/components/legal-content";
 
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Privacy policy" },
-        ]}
-      />
 
       <main className="max-w-6xl mx-auto px-6 py-14">
 

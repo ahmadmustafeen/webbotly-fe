@@ -26,10 +26,10 @@ export function TeamSection() {
             <div className="max-w-none">
 
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-gray-900 leading-tight mb-3">
-                    The amazing team behind <br className="hidden sm:block" /> Tech business
+                    Meet the team powering Webbotly
                 </h2>
                 <p className="text-gray-500 text-base sm:text-lg md:text-xl mb-10 sm:mb-12">
-                    Together, let's create something amazing !
+                    Creating smart AI chatbots that delight customers and drive growth—together.
                 </p>
 
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-6 mb-10 px-2 sm:px-4">

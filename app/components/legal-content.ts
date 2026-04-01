@@ -14,38 +14,38 @@ export interface LegalPageData {
 
 
 export const termsData: LegalPageData = {
-  title: "Terms of use",
-  lastUpdated: "27 Oct, 2024",
+  title: "Terms of Use",
+  lastUpdated: "1st Apr, 2026",
   intro: [
-    "Terms of use dolor sit amet consectetur, adipisicing elit. Recusandae provident ullam aperiam quo ad non corrupti sit vel quam repellat ipsa quod sed, repellendus adipisci, ducimus ea modi odio assumenda.",
+    "Welcome to Webbotly. By using our AI chatbot platform, you agree to these Terms of Use. Please read them carefully, as they govern your access, use, and interactions with our services.",
   ],
   sections: [
     {
       heading: "Disclaimers",
       paragraphs: [
-        "Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi, cum esse possimus officiis amet ea voluptatibus libero! Dolorum assumenda esse, deserunt ipsum ad iusto! Praesentium error nobis tenetur at, quis nostrum facere excepturi architecto totam.",
-        "Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore, soluta alias eaque modi ipsum sint iusto fugiat vero velit rerum.",
+        "Webbotly provides AI chatbot services 'as is' and makes no guarantees regarding accuracy, reliability, or performance. Use of our platform is at your own risk.",
+        "We do not assume liability for any indirect, incidental, or consequential damages resulting from the use of our services.",
       ],
     },
     {
       heading: "Limitation on Liability",
       paragraphs: [
-        "Sequi, cum esse possimus officiis amet ea voluptatibus libero! Dolorum assumenda esse, deserunt ipsum ad iusto! Praesentium error nobis tenetur at, quis nostrum facere excepturi architecto totam.",
-        "Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore, soluta alias eaque modi ipsum sint iusto fugiat vero velit rerum.",
+        "Webbotly shall not be liable for any loss, damage, or expenses arising from your use of our platform, including business interruptions or data loss.",
+        "This limitation applies to all claims, whether based in contract, tort, or otherwise, even if we were advised of the possibility of such damages.",
       ],
     },
     {
       heading: "Copyright Policy",
       paragraphs: [
-        "Dolor sit amet consectetur adipisicing elit. Sequi, cum esse possimus officiis amet ea voluptatibus libero! Dolorum assumenda esse, deserunt ipsum ad iusto! Praesentium error nobis tenetur at, quis nostrum facere excepturi architecto totam.",
-        "Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore, soluta alias eaque modi ipsum sint iusto fugiat vero velit rerum.",
+        "All content, code, designs, and intellectual property on Webbotly are protected under copyright law. Unauthorized copying or redistribution is prohibited.",
+        "You may not resell, redistribute, or use the platform’s code or AI models as a standalone product without explicit permission.",
       ],
     },
     {
       heading: "General",
       paragraphs: [
-        "Sit amet consectetur adipisicing elit. Sequi, cum esse possimus officiis amet ea voluptatibus libero! Dolorum assumenda esse, deserunt ipsum ad iusto! Praesentium error nobis tenetur at, quis nostrum facere excepturi architecto totam.",
-        "Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore, soluta alias eaque modi ipsum sint iusto fugiat vero velit rerum.",
+        "These Terms of Use constitute the entire agreement between you and Webbotly regarding our services and supersede any prior agreements.",
+        "We may update these terms from time to time. Continued use of the platform after changes constitutes acceptance of the revised terms.",
       ],
     },
   ],
@@ -53,33 +53,65 @@ export const termsData: LegalPageData = {
 
 
 export const privacyData: LegalPageData = {
-  title: "Privacy policy",
-  lastUpdated: "27 Oct, 2024",
+  title: "Privacy Policy",
+  lastUpdated: "1st Apr, 2026",
   intro: [
-    "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.",
-    "Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).",
-    "All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.",
+    "At Webbotly, your privacy is a top priority. This Privacy Policy explains how we collect, use, and protect personal information when you use our AI chatbot platform.",
+    "We are committed to transparency, security, and giving you control over your data while providing intelligent chatbot solutions that enhance your website experience.",
   ],
   sections: [
     {
-      heading: "Determination of personal information of users",
-      paragraphs: [],
+      heading: "Personal Information We Collect",
+      paragraphs: [
+        "We may collect personal information that you provide directly when signing up, contacting support, or using our services. We also gather certain data automatically to improve the performance of our AI chatbots.",
+      ],
       bullets: [
-        "All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet.",
-        "It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.",
-        "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.",
+        "Contact details: name, email, company, and website information.",
+        "Usage data: interactions with the chatbot, pages visited, and feature usage.",
+        "Technical data: browser type, device information, and IP address.",
       ],
     },
     {
-      heading: "Reasons for collecting and processing user personal information",
+      heading: "Why We Collect and Use Your Information",
       paragraphs: [
-        "All generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.",
+        "We use your information to provide, maintain, and improve our AI chatbot platform. Your data helps us deliver smarter responses, optimize performance, and provide personalized support.",
       ],
       bullets: [
-        "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters.",
-        "All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet.",
-        "It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.",
+        "To operate and maintain the AI chatbot services.",
+        "To analyze usage and improve AI performance and features.",
+        "To communicate updates, support, and relevant service notifications.",
+        "To ensure security and prevent unauthorized access.",
       ],
+    },
+    {
+      heading: "Data Sharing and Security",
+      paragraphs: [
+        "We do not sell your personal information. Data may only be shared with trusted third parties to provide and maintain our services. We implement industry-standard security measures to protect your information.",
+      ],
+      bullets: [
+        "Data encryption both in transit and at rest.",
+        "Access restricted to authorized personnel only.",
+        "Regular audits and compliance with relevant privacy laws.",
+      ],
+    },
+    {
+      heading: "Your Privacy Rights",
+      paragraphs: [
+        "You have the right to access, update, or delete your personal information. You can also opt out of marketing communications and request restrictions on how we process your data.",
+      ],
+      bullets: [
+        "Access and obtain a copy of your personal data.",
+        "Request corrections to any inaccurate information.",
+        "Delete your account and associated data.",
+        "Opt out of promotional emails and communications.",
+      ],
+    },
+    {
+      heading: "Changes to This Policy",
+      paragraphs: [
+        "We may update this Privacy Policy periodically. Continued use of our services after changes indicates your acceptance of the revised terms. We encourage you to review this page regularly.",
+      ],
+      bullets: [],
     },
   ],
 };

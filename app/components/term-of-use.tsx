@@ -1,16 +1,8 @@
-import Breadcrumb from "@/app/components/breadcrumb";
 import { termsData } from "@/app/components/legal-content";
 
 export default function TermsOfUsePage() {
   return (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Terms of use" },
-        ]}
-      />
-
       <main className="max-w-6xl mx-auto px-6 py-14">
 
         <h1 className="text-5xl font-semibold text-black text-center mb-12">

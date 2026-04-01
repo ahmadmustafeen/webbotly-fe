@@ -35,18 +35,18 @@ export default function ResetPasswordForm() {
         <div className="absolute inset-0 bg-black/45" />
 
         {/* Logo */}
-        <div className="absolute top-5 left-5 z-10">
+        {/* <div className="absolute top-5 left-5 z-10">
           <Image
-            src="/svg/logo-mark.svg"
+            src="/images/src/logo-with-title.png"
             alt="Logo"
             width={44}
             height={44}
             className="rounded-[10px] block"
           />
-        </div>
+        </div> */}
 
         {/* Testimonial */}
-        <div className="absolute bottom-0 left-0 right-0 z-10 p-5 lg:px-9 lg:pt-10 lg:pb-20 text-white">
+        {/* <div className="absolute bottom-0 left-0 right-0 z-10 p-5 lg:px-9 lg:pt-10 lg:pb-20 text-white">
           <blockquote className="text-[1.05rem] lg:text-[1.2rem] font-medium leading-[1.65] mb-3.5 mt-0">
             &ldquo;This software simplifies the website building process, making
             it a breeze to manage our online presence.&rdquo;
@@ -57,7 +57,7 @@ export default function ResetPasswordForm() {
           <p className="text-[0.9rem] lg:text-[0.95rem] opacity-75 m-0">
             Founder &amp; CEO
           </p>
-        </div>
+        </div> */}
       </div>
 
       {/* ── RIGHT — Form ── */}

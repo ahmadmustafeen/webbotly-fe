@@ -6,10 +6,11 @@ import { Menu, X } from "lucide-react";
 import Image from "next/image";
 
 const NavItems = [
-  { id: 1, label: "Features", href: "/features" },
+  { id: 1, label: "Home", href: "/" },
   { id: 3, label: "About", href: "/about" },
   { id: 4, label: "Pricing", href: "/pricing" },
-  { id: 5, label: "Contact", href: "/contact" },
+  { id: 5, label: "Privacy Policy", href: "/privacy-policy" },
+  { id: 5, label: "Terms of Service", href: "/terms-of-use" },
 ]
 
 const Navbar = () => {
@@ -20,7 +21,7 @@ const Navbar = () => {
       <div className="flex justify-between items-center w-11/12 mx-auto py-6 px-4 md:px-8">
         {/* logo */}
         <Link href="/" className="flex justify-center items-center w-fit gap-x-2">
-          <Image src="/images/src/logo-with-title3.png" alt="webbotly" width={200} height={40} className="" />
+          <Image src="/images/src/logo-with-title.png" alt="webbotly" width={200} height={40} className="" />
         </Link>
 
         {/* Desktop Nav */}

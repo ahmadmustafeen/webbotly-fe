@@ -7,7 +7,7 @@ interface Plan {
   name: string;
   monthlyPrice: number;
   yearlyPrice: number;
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   features: string[];
 }
 
@@ -34,7 +34,7 @@ const SettingsIcon = () => (
 );
 
 const CheckIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6 flex-shrink-0">
+  <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6 shrink-0">
     <circle cx="12" cy="12" r="10" fill="#2563eb" />
     <path d="M8 12.5l3 3 5-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
@@ -42,42 +42,41 @@ const CheckIcon = () => (
 
 const plans: Plan[] = [
   {
-    name: "Basic plan",
-    monthlyPrice: 19,
-    yearlyPrice: 15,
-    icon: <BoltIcon />,
+    name: "Basic Plan",
+    monthlyPrice: 5,
+    yearlyPrice: 4,
     features: [
-      "Access to all basic features",
-      "Basic reporting and analytics",
-      "Up to 10 individual users",
-      "20 GB individual data each user",
+      "1 chatbot",
+      "Up to 1,000 monthly messages",
+      "Website data training",
+      "Content customization",
       "Basic chat and email support",
     ],
   },
   {
-    name: "Business plan",
-    monthlyPrice: 49,
-    yearlyPrice: 39,
-    icon: <LayersIcon />,
+    name: "Business Plan",
+    monthlyPrice: 12,
+    yearlyPrice: 9,
     features: [
-      "200+ integrations",
-      "Advanced reporting and analytics",
-      "Up to 20 individual users",
-      "40GB individual data each user",
+      "3 chatbots",
+      "Up to 5,000 monthly messages per chatbot",
+      "Advanced customization & branding",
+      "Integrations (WordPress, Webflow, etc.)",
       "Priority chat and email support",
+      "Analytics & insights",
     ],
   },
   {
-    name: "Entreprise plan",
-    monthlyPrice: 89,
-    yearlyPrice: 71,
-    icon: <SettingsIcon />,
+    name: "Enterprise Plan",
+    yearlyPrice: 40,
+    monthlyPrice: 50,
     features: [
-      "Advanced custom fields",
-      "Audit log and data history",
-      "Unlimited individual users",
-      "Unlimited individual data",
+      "Unlimited chatbots",
+      "Unlimited monthly messages",
+      "Custom integrations & API access",
+      "Team collaboration",
       "Personalized + priority service",
+      "Advanced analytics & reporting",
     ],
   },
 ];
@@ -139,7 +138,7 @@ const PricingPage: React.FC = () => {
       <div className="flex justify-end max-w-300 mx-auto mb-6 pr-1">
         <div className="relative">
           <div className="absolute -top-8 -right-2 flex items-center gap-1">
-            <Image src="/arrow-icon.svg" alt="arrow" width={28} height={18} />
+            {/* <Image src="/arrow-icon.svg" alt="arrow" width={28} height={18} /> */}
             <span className="text-sm bg-blue-600 text-white px-2.5 py-0.5 rounded-full font-semibold">Save 20%</span>
           </div>
           <div className="flex items-center bg-white rounded-xl border border-gray-200 p-1.5 shadow-sm">

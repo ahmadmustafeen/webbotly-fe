@@ -14,7 +14,6 @@ export default function AboutPage() {
             <AboutHero />
             <CoreValues />
             <DiscoverSection />
-            <TeamSection />
             <GetInTouchSection />
             <NewsletterSection />
             <FooterSection />

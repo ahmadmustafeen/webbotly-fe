@@ -17,22 +17,15 @@ const contacts: ContactItem[] = [
     icon: <Mail className="w-5 h-5 text-white" />,
     label: "Email",
     description: "Our friendly team is here to help.",
-    value: "hi@fixora.com",
-    href: "mailto:hi@fixora.com",
+    value: "hi@webbotly.com",
+    href: "mailto:hi@webbotly.com",
   },
-  {
-    icon: <MapPin className="w-5 h-5 text-white" />,
-    label: "Office",
-    description: "Come say hello at our office HQ.",
-    value: "100 Smith Street\nCollingwood VIC 3066 AU",
-    href: "#",
-    multiLine: true,
-  },
+  
   {
     icon: <Phone className="w-5 h-5 text-white" />,
     label: "Phone",
     description: "Mon-Fri from 8am to 5pm.",
-    value: "+1 (555) 000-0000",
+    value: "+92 (322) 630-9612",
     href: "tel:+15550000000",
   },
 ];

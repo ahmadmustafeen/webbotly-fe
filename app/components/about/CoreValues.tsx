@@ -14,8 +14,7 @@ export function CoreValues() {
                             Our core values
                         </h2>
                         <p className="text-gray-900 text-sm sm:text-base md:text-lg leading-relaxed mb-8 sm:mb-10 md:mb-12">
-                            Welcome to Fixora, where innovation meets efficiency. Our
-                            cloud-based software solutions.
+                            Welcome to our Webbotly. We are dedicated to creating intelligent solutions that empower businesses and delight users.
                         </p>
 
                         <div className="grid grid-cols-2 gap-6 sm:gap-8 md:gap-10 mb-10 sm:mb-12 md:mb-14">
@@ -27,7 +26,7 @@ export function CoreValues() {
                                     Innovation
                                 </h3>
                                 <p className="text-sm sm:text-base md:text-lg text-gray-900 leading-relaxed">
-                                    We embrace innovation as the cornerstone of our success.
+                                    We embrace innovation as the foundation of everything we do, constantly improving our AI to solve real-world challenges.
                                 </p>
                             </div>
 
@@ -39,7 +38,7 @@ export function CoreValues() {
                                     Continuous Improvement
                                 </h3>
                                 <p className="text-sm sm:text-base md:text-lg text-gray-900 leading-relaxed">
-                                    Which is the same as saying through shrinking from.
+                                    We strive to refine our products and processes, learning from every interaction to make our chatbots smarter and more effective.
                                 </p>
                             </div>
                         </div>
@@ -62,10 +61,10 @@ export function CoreValues() {
                 <div className="flex flex-col gap-5 sm:gap-6 md:gap-8">
                     <div className="bg-[#F2F2F2] rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 flex-1">
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tighter text-gray-900 mb-3 sm:mb-4 md:mb-5 leading-tight">
-                            Ready to revolutionize your business ?
+                            Ready to transform your business?
                         </h2>
                         <p className="text-gray-900 text-sm sm:text-base md:text-lg leading-relaxed mb-6 sm:mb-7 md:mb-8">
-                            Take the first step towards unlocking your full potential with Landinger.
+                            Start building your intelligent AI chatbot today and unlock your business’s full potential.
                         </p>
                         <button className="bg-blue-600 hover:bg-blue-700 active:scale-95 transition-all text-white text-sm sm:text-base font-semibold px-7 sm:px-8 md:px-10 py-3 sm:py-3.5 rounded-lg sm:rounded-xl w-full sm:w-auto">
                             Sign in
@@ -74,12 +73,12 @@ export function CoreValues() {
 
                     <div className="grid grid-cols-2 gap-4 sm:gap-5 md:gap-8">
                         <div className="bg-[#F2F2F2] rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 flex flex-col items-center justify-center">
-                            <p className="text-4xl sm:text-5xl md:text-6xl font-bold text-blue-600 mb-1 md:mb-2">24k+</p>
-                            <p className="text-xs sm:text-sm md:text-base text-gray-900 text-center">Project completed</p>
+                            <p className="text-4xl sm:text-5xl md:text-6xl font-bold text-blue-600 mb-1 md:mb-2">10K+</p>
+                            <p className="text-xs sm:text-sm md:text-base text-gray-900 text-center">Chats</p>
                         </div>
                         <div className="bg-[#F2F2F2] rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 flex flex-col items-center justify-center">
-                            <p className="text-4xl sm:text-5xl md:text-6xl font-bold text-blue-600 mb-1 md:mb-2">99%</p>
-                            <p className="text-xs sm:text-sm md:text-base text-gray-900 text-center">Satisfaction client</p>
+                            <p className="text-4xl sm:text-5xl md:text-6xl font-bold text-blue-600 mb-1 md:mb-2">40%+</p>
+                            <p className="text-xs sm:text-sm md:text-base text-gray-900 text-center">more traffic conversions</p>
                         </div>
                     </div>
                 </div>

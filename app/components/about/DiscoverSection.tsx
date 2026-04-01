@@ -19,10 +19,9 @@ export default function DiscoverSection() {
               Mission
             </h3>
             <p className="text-black text-sm sm:text-base md:text-lg leading-relaxed">
-              At our core, our mission is to empower businesses of all sizes to
-              thrive in the digital age. We provide cutting-edge, innovative,
-              and user-friendly software solutions. Our goal is to drive
-              growth, enhance efficiency, and unlock new opportunities.
+              Our mission is to empower businesses of all sizes to thrive in the digital age. 
+              We provide intelligent, easy-to-use AI chatbot solutions that streamline support, engage customers, and drive growth. 
+              Our goal is to enhance efficiency and unlock new opportunities for every business.
             </p>
           </div>
 
@@ -31,10 +30,9 @@ export default function DiscoverSection() {
               Vision
             </h3>
             <p className="text-black text-sm sm:text-base md:text-lg leading-relaxed">
-              Our vision is to revolutionize the way businesses operate by
-              harnessing the power of technology to drive efficiency,
-              collaboration, and growth. We envision a future where every
-              organization, regardless of size or industry.
+              Our vision is to transform how businesses interact with their customers by harnessing the power of AI. 
+              We envision a future where every organization—regardless of size or 
+              industry—can deliver seamless, intelligent, and personalized experiences.
             </p>
           </div>
         </div>

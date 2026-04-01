@@ -27,11 +27,10 @@ export default function NewsletterSection() {
 
             <div className="text-center max-w-xl mx-auto">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-900 leading-tight mb-3 sm:mb-4">
-                Experience the Future of Software Automation Try Fixora Today !
+                Experience the Future of AI Chatbots – Try Webbotly Today!
               </h2>
               <p className="text-gray-500 text-base sm:text-lg md:text-xl leading-relaxed mb-6 sm:mb-7">
-                Choose a topic &amp; create something better than before, get started from today.
-                No Credit Card Required.
+                Pick a website, set up your chatbot, and start engaging users smarter than ever—no credit card required.
               </p>
 
               <div className="relative flex items-center justify-center">
