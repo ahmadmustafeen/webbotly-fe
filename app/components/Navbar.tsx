@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
 
 const NavItems = [
   { id: 1, label: "Features", href: "/features" },
@@ -19,10 +20,7 @@ const Navbar = () => {
       <div className="flex justify-between items-center w-11/12 mx-auto py-6 px-4 md:px-8">
         {/* logo */}
         <Link href="/" className="flex justify-center items-center w-fit gap-x-2">
-          <div className="bg-red-700 w-10 h-10 rounded-xl" />
-          <h1 className="text-lg text-gray-900 font-bold">
-            Webbotly
-          </h1>
+          <Image src="/images/src/logo-with-title3.png" alt="webbotly" width={200} height={40} className="" />
         </Link>
 
         {/* Desktop Nav */}
