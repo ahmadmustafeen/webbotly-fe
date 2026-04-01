@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import Image from "next/image";
 import { ProfileBadge } from "./ProfileBadge";
+import Image from "next/image";
 
 const NavItems = [
   { id: 1, label: "Home", href: "/" },
