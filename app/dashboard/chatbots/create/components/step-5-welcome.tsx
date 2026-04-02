@@ -5,6 +5,7 @@ interface Step5Props {
     onComplete: () => void;
     welcomeMessage: string;
     setWelcomeMessage: (msg: string) => void;
+    isCreating?: boolean;
 }
 
 const presetMessages = [
@@ -40,7 +41,7 @@ const presetMessages = [
     },
 ];
 
-export function Step5Welcome({ onBack, onComplete, welcomeMessage, setWelcomeMessage }: Step5Props) {
+export function Step5Welcome({ onBack, onComplete, welcomeMessage, setWelcomeMessage, isCreating }: Step5Props) {
     const [tab, setTab] = useState<"preset" | "custom">("preset");
     const [selectedPreset, setSelectedPreset] = useState("professional");
 
@@ -125,11 +126,13 @@ export function Step5Welcome({ onBack, onComplete, welcomeMessage, setWelcomeMes
                 </button>
                 <button
                     onClick={onComplete}
-                    className="rounded-lg bg-[#0B132B] px-6 py-2.5 font-medium text-white transition-colors hover:bg-[#1E293B]"
+                    disabled={isCreating}
+                    className="rounded-lg bg-[#0B132B] px-6 py-2.5 font-medium text-white transition-colors hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                    Complete Setup
+                    {isCreating ? "Creating..." : "Create chatbot"}
                 </button>
             </div>
         </div>
     );
 }
+
