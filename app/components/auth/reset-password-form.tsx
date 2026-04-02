@@ -3,20 +3,40 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function ResetPasswordForm() {
   const [email, setEmail] = useState("");
   const [notRobot, setNotRobot] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!notRobot) {
       alert("Please confirm you're not a robot.");
       return;
     }
-    setSubmitted(true);
-    console.log("Reset password for:", email);
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/users/forgot-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "Failed to send reset link");
+      
+      router.push(`/reset-password?email=${encodeURIComponent(email)}`);
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const inputClassName = "w-[82%] px-4 py-[13px] rounded-lg border border-gray-200 bg-white text-[0.9rem] text-gray-900 outline-none block mx-auto box-border";
@@ -115,13 +135,18 @@ export default function ResetPasswordForm() {
                 <span className="text-[0.9rem] text-gray-700">I&apos;m not a robot.</span>
               </div>
 
+              {error && (
+                <p className="text-red-500 text-sm text-center mt-3 mb-0 w-[82%] mx-auto">{error}</p>
+              )}
+
               {/* Submit button */}
               <button
                 type="button"
                 onClick={handleSubmit}
-                className="w-[82%] block px-4 py-3.5 mt-5 mx-auto bg-blue-500 text-white border-none rounded-lg text-[0.95rem] font-semibold cursor-pointer box-border"
+                disabled={loading}
+                className="w-[82%] block px-4 py-3.5 mt-5 mx-auto bg-blue-500 text-white border-none rounded-lg text-[0.95rem] font-semibold cursor-pointer box-border disabled:opacity-70"
               >
-                Reset my password
+                {loading ? "Sending..." : "Reset my password"}
               </button>
 
               {/* Bottom link */}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 type AuthVariant = "login" | "register";
 interface AuthFormProps {
@@ -23,7 +24,12 @@ function GoogleIcon() {
 export default function AuthForm({ variant }: AuthFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
   const isLogin = variant === "login";
   const title = isLogin ? "Log in" : "Create an account";
@@ -32,9 +38,49 @@ export default function AuthForm({ variant }: AuthFormProps) {
   const bottomLinkText = isLogin ? "Sign up" : "Log in";
   const bottomLinkHref = isLogin ? "/sign-up" : "/sign-in";
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(`[${variant}]`, { email });
+    setError("");
+    setLoading(true);
+
+    try {
+      const endpoint = isLogin ? "/api/users/login" : "/api/users/register";
+      const body = isLogin 
+        ? { email, password } 
+        : { email, password, firstName, lastName };
+        
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}${endpoint}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(body)
+      });
+      
+      const data = await res.json();
+      
+      if (!res.ok) {
+        if (data.message === "Please verify your account. A new OTP has been sent to your email.") {
+          router.push(`/otp-verification?email=${encodeURIComponent(email)}`);
+          return;
+        }
+        throw new Error(data.message || "Something went wrong");
+      }
+      
+      if (data.requiresVerification) {
+         router.push(`/otp-verification?email=${encodeURIComponent(email)}`);
+         return;
+      }
+
+      if (data.token) {
+        document.cookie = `accessToken=${data.token}; path=/; max-age=${7 * 24 * 60 * 60}; samesite=lax`;
+      }
+      
+      router.push("/dashboard/chatbots");
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const inputClassName = "w-[82%] px-4 py-3 rounded-lg border border-gray-200 bg-white text-base text-gray-900 outline-none block mx-auto box-border";
@@ -78,7 +124,6 @@ export default function AuthForm({ variant }: AuthFormProps) {
         </div>
       </div>
 
-      {/* ── RIGHT — Form ── */}
       <div className="w-full lg:w-1/2 min-h-auto lg:min-h-screen bg-[#f9fafb] flex items-center justify-center px-6 py-9 lg:px-16 lg:py-12 box-border">
         <div className="w-full max-w-[440px] mx-auto">
           {/* Title */}
@@ -86,7 +131,6 @@ export default function AuthForm({ variant }: AuthFormProps) {
             {title}
           </h1>
 
-          {/* Google button */}
           <button
             type="button"
             onClick={() => console.log("Google sign-in")}
@@ -100,6 +144,27 @@ export default function AuthForm({ variant }: AuthFormProps) {
           <div className="text-center my-5 mx-auto text-base text-gray-900 font-medium w-[82%]">
             OR
           </div>
+
+          {!isLogin && (
+            <div className="flex gap-2 w-[82%] mx-auto mb-3.5">
+              <input
+                type="text"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                placeholder="First Name"
+                required
+                className="w-1/2 px-4 py-3 rounded-lg border border-gray-200 bg-white text-base text-gray-900 outline-none box-border"
+              />
+              <input
+                type="text"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                placeholder="Last Name"
+                required
+                className="w-1/2 px-4 py-3 rounded-lg border border-gray-200 bg-white text-base text-gray-900 outline-none box-border"
+              />
+            </div>
+          )}
 
           {/* Email */}
           <input
@@ -141,13 +206,18 @@ export default function AuthForm({ variant }: AuthFormProps) {
             </Link>
           </div>
 
+          {error && (
+            <p className="text-red-500 text-sm text-center mt-3 mb-0 w-[82%] mx-auto">{error}</p>
+          )}
+
           {/* Submit button */}
           <button
             type="button"
             onClick={handleSubmit}
-            className="w-[82%] block px-4 py-[13px] mt-5 mx-auto bg-blue-500 text-white border-none rounded-lg text-base font-semibold cursor-pointer box-border"
+            disabled={loading}
+            className="w-[82%] block px-4 py-[13px] mt-5 mx-auto bg-blue-500 text-white border-none rounded-lg text-base font-semibold cursor-pointer box-border disabled:opacity-70"
           >
-            {submitLabel}
+            {loading ? "Please wait..." : submitLabel}
           </button>
 
           {/* Bottom link */}
