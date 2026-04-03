@@ -1,43 +1,48 @@
+'use client'
 import { Search, ChevronDown } from "lucide-react";
 import { BotCard } from "../components/bot-card";
 import { AddBotCard } from "../components/add-bot-card";
+import { useEffect, useState } from "react";
 
-const dummyChatbots = [
-    {
-        id: 1,
-        name: "Customer Support Bot",
-        description: "Handles customer inquiries and support tickets",
-        messages: 1247,
-        users: 3891,
-        status: "Active" as const,
-    },
-    {
-        id: 2,
-        name: "Sales Assistant",
-        description: "Helps customers with product recommendations",
-        messages: 892,
-        users: 2156,
-        status: "Active" as const,
-    },
-    {
-        id: 3,
-        name: "FAQ Bot",
-        description: "Answers frequently asked questions",
-        messages: 456,
-        users: 1023,
-        status: "Inactive" as const,
-    },
-    {
-        id: 4,
-        name: "Lead Generation Bot",
-        description: "Collects leads and qualifies prospects",
-        messages: 678,
-        users: 1534,
-        status: "Active" as const,
-    },
-];
 
 export default function ChatbotsPage() {
+    const [chatbots, setChatbots] = useState([]);
+    const getAccessToken = () => {
+        return document.cookie
+            .split("; ")
+            .find((row) => row.startsWith("accessToken="))
+            ?.split("=")[1];
+    };
+    const token = getAccessToken();
+
+
+    const fetchChatbots = async () => {
+        try {
+            const endpoint = "/api/chatbot/all";
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}${endpoint}`, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+                },
+                credentials: "include",
+            });
+
+            const data = await res.json()
+            setChatbots(data.chatbots)
+
+        } catch (e) {
+
+        } finally {
+
+        }
+    }
+
+    useEffect(() => {
+        fetchChatbots()
+    }, [])
+
+
     return (
         <div className="p-6 md:p-8 lg:p-10">
             <div className="mb-8">
@@ -72,8 +77,8 @@ export default function ChatbotsPage() {
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 <AddBotCard />
-                {dummyChatbots.map((bot) => (
-                    <BotCard key={bot.id} {...bot} />
+                {chatbots.map((bot:{_id: string, name: string}) => (
+                    <BotCard key={bot._id} {...bot} />
                 ))}
             </div>
         </div>
