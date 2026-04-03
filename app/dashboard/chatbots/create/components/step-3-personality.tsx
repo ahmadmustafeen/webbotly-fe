@@ -85,78 +85,78 @@ export function Step3Personality({
   }, [isLoading, personalities, selectedPersonalityId, setSelectedPersonalityId]);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
-      <div className="mb-6">
-        <h2 className="text-lg font-medium text-slate-900">
-          Select Chatbot Personality
-        </h2>
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 mb-10">
-        {isLoading ? (
-          Array.from({ length: 3 }).map((_, i) => (
-            <div
-              key={i}
-              className="rounded-xl border border-slate-200 p-6 bg-slate-50 animate-pulse"
-            />
-          ))
-        ) : (
-          personalities.map((p) => {
-            const isSelected = selectedPersonalityId === p._id;
-            const Icon = getIcon(p.personality);
-            return (
-              <div
-                key={p._id}
-                onClick={() => setSelectedPersonalityId(p._id)}
-                className={`relative cursor-pointer rounded-xl border p-6 transition-all ${
-                  isSelected
-                    ? "border-2 border-[#0B132B] bg-white shadow-sm"
-                    : "border-slate-200 bg-white hover:border-[#0B132B]"
-                }`}
-              >
-                <div
-                  className={`mb-4 flex h-12 w-12 items-center justify-center rounded-full ${
-                    isSelected
-                      ? "bg-[#0B132B] text-white"
-                      : "bg-slate-50 text-slate-500"
-                  }`}
-                >
-                  <Icon className="h-6 w-6" />
-                </div>
-
-                <h3 className="mb-2 font-semibold text-slate-900">{p.name}</h3>
-                <p className="mb-4 text-sm text-slate-500">
-                  {p.description || "—"}
-                </p>
-
-                {isSelected ? (
-                  <div className="flex items-center gap-2 text-sm font-medium text-[#0B132B]">
-                    <div className="h-2 w-2 rounded-full bg-[#0B132B]" />
-                    Selected
-                  </div>
-                ) : null}
-              </div>
-            );
-          })
-        )}
-      </div>
-
-      <div className="flex items-center justify-between pt-6 border-t border-slate-200">
+    <>
+      <div className="mb-5 flex items-center justify-between pt-6 border-t border-slate-200">
         <button
           onClick={onBack}
-          className="rounded-lg border border-slate-200 bg-white px-6 py-2.5 font-medium text-slate-700 transition-colors hover:bg-slate-50"
+          className="rounded-lg cursor-pointer border border-slate-200 bg-white px-6 py-2.5 font-medium text-slate-700 transition-colors hover:bg-slate-50"
         >
           ← Back
         </button>
         <button
           onClick={onNext}
           disabled={isLoading || !selectedPersonalityId}
-          className="rounded-lg bg-[#0B132B] px-6 py-2.5 font-medium text-white transition-colors hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="rounded-lg  cursor-pointer bg-[#0B132B] px-6 py-2.5 font-medium text-white transition-colors hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:bg-slate-300"
         >
           Continue
         </button>
       </div>
-    </div>
+      <div className="rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
+        <div className="mb-6">
+          <h2 className="text-lg font-medium text-slate-900">
+            Select Chatbot Personality
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 mb-10">
+          {isLoading ? (
+            Array.from({ length: 3 }).map((_, i) => (
+              <div
+                key={i}
+                className="rounded-xl border border-slate-200 p-6 bg-slate-50 animate-pulse"
+              />
+            ))
+          ) : (
+            personalities.map((p) => {
+              const isSelected = selectedPersonalityId === p._id;
+              const Icon = getIcon(p.personality);
+              return (
+                <div
+                  key={p._id}
+                  onClick={() => setSelectedPersonalityId(p._id)}
+                  className={`relative cursor-pointer rounded-xl border p-6 transition-all ${isSelected
+                    ? "border-2 border-[#0B132B] bg-white shadow-sm"
+                    : "border-slate-200 bg-white hover:border-[#0B132B]"
+                    }`}
+                >
+                  <div
+                    className={`mb-4 flex h-12 w-12 items-center justify-center rounded-full ${isSelected
+                      ? "bg-[#0B132B] text-white"
+                      : "bg-slate-50 text-slate-500"
+                      }`}
+                  >
+                    <Icon className="h-6 w-6" />
+                  </div>
+
+                  <h3 className="mb-2 font-semibold text-slate-900">{p.name}</h3>
+                  <p className="mb-4 text-sm text-slate-500">
+                    {p.description || "—"}
+                  </p>
+
+                  {isSelected ? (
+                    <div className="flex items-center gap-2 text-sm font-medium text-[#0B132B]">
+                      <div className="h-2 w-2 rounded-full bg-[#0B132B]" />
+                      Selected
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })
+          )}
+        </div>
+      </div>
+    </>
+
   );
 }
 
