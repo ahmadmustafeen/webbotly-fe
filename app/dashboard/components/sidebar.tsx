@@ -114,7 +114,7 @@ export function Sidebar({ isOpen, onClose, isCollapsed, onToggleCollapse }: Side
                     <button
                         onClick={handleLogout}
                         title={isCollapsed ? "Logout" : undefined}
-                        className={`group flex w-full items-center rounded-md py-3 text-sm font-medium text-slate-400 transition-all duration-300 hover:bg-[#1E293B] hover:text-white ${isCollapsed ? "justify-center px-0" : "px-3"
+                        className={`group cursor-pointer flex w-full items-center rounded-md py-3 text-sm font-medium text-slate-400 transition-all duration-300 hover:bg-[#1E293B] hover:text-white ${isCollapsed ? "justify-center px-0" : "px-3"
                             }`}
                     >
                         <LogOut className={`h-5 w-5 shrink-0 text-slate-400 transition-colors duration-300 group-hover:text-white ${!isCollapsed && "mr-3"}`} />

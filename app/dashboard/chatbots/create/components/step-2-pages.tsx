@@ -1,3 +1,4 @@
+'use client'
 import { useState, useEffect, type Dispatch, type SetStateAction } from "react";
 import { FileText } from "lucide-react";
 
@@ -10,6 +11,8 @@ interface Step2Props {
   setSelectedPageUrls: Dispatch<SetStateAction<string[]>>;
   isProcessing?: boolean;
   isCrawling?: boolean;
+
+  setIsCrawling: Dispatch<SetStateAction<boolean>>;
   progress: number
   pages: { id: number; title: string; url: string }[],
   setPages: Dispatch<SetStateAction<{ id: number; title: string; url: string }[]>>,
@@ -24,6 +27,7 @@ export function Step2Pages({
   pages,
   setPages,
   isCrawling,
+  setIsCrawling,
   progress,
   setSelectedPageUrls,
   isProcessing,
@@ -41,6 +45,95 @@ export function Step2Pages({
       return null;
     }
   }
+  useEffect(() => {
+    if (!urlToCrawl) {
+      setIsCrawling(false);
+      return;
+    }
+
+    setDidInitSelection(false);
+
+    const startCrawling = async () => {
+      try {
+        const token = document.cookie
+          .split("; ")
+          .find((row) => row.startsWith("accessToken="))
+          ?.split("=")[1];
+
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/crawler/pages?url=${encodeURIComponent(
+            `https://${urlToCrawl}`
+          )}&mode=${scanMode || "full"}`,
+          {
+            headers: {
+              ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            },
+            credentials: "include",
+          }
+        );
+
+        if (!response.body) return;
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) {
+            setIsCrawling(false);
+            break;
+          }
+
+          buffer += decoder.decode(value, { stream: true });
+          const parts = buffer.split("\n\n");
+          buffer = parts.pop() || "";
+
+          for (const part of parts) {
+            if (part.includes("event: error")) {
+              setIsCrawling(false);
+              return;
+            }
+            if (part.includes("event: done")) {
+              setIsCrawling(false);
+              return;
+            }
+
+            if (part.startsWith("data: ")) {
+              try {
+                const jsonStr = part.replace("data: ", "").trim();
+                const newUrls: { urls: string[] } = JSON.parse(jsonStr);
+
+                if (newUrls.urls) {
+                  setPages((prev) => {
+                    const existingUrls = new Set(prev.map((p) => p.url));
+                    const added: typeof prev = [];
+                    let lastId = prev.length > 0 ? Math.max(...prev.map((p) => p.id)) : 0;
+
+                    newUrls.urls.forEach((u) => {
+                      if (!existingUrls.has(u)) {
+                        added.push({ id: ++lastId, title: "Crawled Page", url: u });
+                        existingUrls.add(u);
+                      }
+                    });
+
+                    return [...prev, ...added];
+                  });
+                }
+              } catch (e) { }
+            }
+          }
+        }
+      } catch (err) {
+        setIsCrawling(false);
+      }
+    };
+
+    startCrawling();
+
+    return () => {
+    };
+  }, [urlToCrawl]);
 
   useEffect(() => {
     if (isCrawling) return;

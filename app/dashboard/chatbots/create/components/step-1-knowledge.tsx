@@ -20,6 +20,9 @@ export function Step1Knowledge({
     setChatbotName,
 }: Step1Props) {
 
+
+
+
     return (
         <>
             <div className="flex mb-5 justify-end pt-4 border-t border-slate-200">
@@ -37,12 +40,15 @@ export function Step1Knowledge({
                         <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
                             <Globe className="h-5 w-5 text-slate-400" />
                         </div>
+                        <span className="absolute left-12 top-1/2 -translate-y-1/2 text-black">
+                            https://
+                        </span>
+
                         <input
                             type="text"
-                            placeholder="https://example.com"
                             value={url || ""}
                             onChange={(e) => setUrl?.(e.target.value)}
-                            className="block w-full rounded-lg border border-slate-200 py-3 pl-11 pr-4 text-slate-900 placeholder-slate-400 outline-none transition-all focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
+                            className="block w-full rounded-lg pl-24 border border-slate-200 py-3 pr-4 text-slate-900 placeholder-slate-400 outline-none transition-all focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
                         />
                     </div>
                 </div>
@@ -53,7 +59,7 @@ export function Step1Knowledge({
                     </label>
                     <input
                         type="text"
-                        placeholder="Chatbot 1"
+                        placeholder="Customer Support"
                         value={chatbotName || ""}
                         onChange={(e) => setChatbotName?.(e.target.value)}
                         className="block w-full rounded-lg border border-slate-200 py-3 px-4 text-slate-900 placeholder-slate-400 outline-none transition-all focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"

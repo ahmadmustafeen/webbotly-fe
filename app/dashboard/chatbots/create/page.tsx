@@ -25,7 +25,7 @@ export default function CreateChatbotPage() {
     const [pages, setPages] = useState<{ id: number; title: string; url: string }[]>([]);
 
     // Shared state for preview synchronization
-    const [chatbotName, setChatbotName] = useState("Chatbot 1");
+    const [chatbotName, setChatbotName] = useState("");
     const [selectedPageUrls, setSelectedPageUrls] = useState<string[]>([]);
     const [selectedPersonalityId, setSelectedPersonalityId] = useState<string>("");
     const [knowledgeContent, setKnowledgeContent] = useState<any>(null);
@@ -48,6 +48,8 @@ export default function CreateChatbotPage() {
         "Hello! 👋\nI'm here to help you find the right solution.\nWhat can I assist you with today?"
     );
     const getAccessToken = () => {
+        if (!document) return;
+
         return document.cookie
             .split("; ")
             .find((row) => row.startsWith("accessToken="))
@@ -73,16 +75,19 @@ export default function CreateChatbotPage() {
             const data = await res.json()
             console.log({ data });
             const { chatbot } = data
-            const { content, initialMessage, personality, theme } = chatbot || {}
-            console.log({ selectedPageUrls: content.selectedPageUrls?.[0] });
+            const { content, initialMessage, personality, theme, name } = chatbot || {}
+            console.log({ chatbot: chatbot.personalityId });
+
+
 
             setSelectedPageUrls(content.selectedPageUrls);
-            setSelectedPersonalityId(personality?._id);
+            setSelectedPersonalityId(chatbot.personalityId);
             setWelcomeMessage(initialMessage)
             setActiveTheme(theme.activeTheme)
             setBubbleStyle(theme.bubbleStyle)
             setThemeColor(theme.themeColor)
-            setUrlToCrawl(getBaseUrl(content.selectedPageUrls?.[0] ?? ''))
+            setChatbotName(name)
+            setUrlToCrawl(getBaseUrl(content.selectedPageUrls?.[0] ?? '').replace("https://", ""))
             setScanMode(content.selectedPageUrls.length > 1 ? 'full' : 'single')
 
 
@@ -205,43 +210,43 @@ export default function CreateChatbotPage() {
     // Step2 Continue: fetch crawler saved data and keep selection-based knowledge payload.
     const handleContinueFromStep2 = async () => {
 
-        if (isStep2Fetching) return;
-        setIsStep2Fetching(true);
-        setCurrentStep(2);
-        await startCrawling()
-        setIsStep2Fetching(false)
-        // try {
-        //     const token = getAccessToken();
+        // if (isStep2Fetching) return;
+        // setIsStep2Fetching(true);
+        // setCurrentStep(2);
+        // await startCrawling()
+        // setIsStep2Fetching(false)
+        try {
+            const token = getAccessToken();
 
-        //     // Confirm endpoint integration.
-        //     const res = await fetch(`${API_URL}/api/crawler/fetch`, {
-        //         headers: {
-        //             ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        //         },
-        //         credentials: "include",
-        //     });
+            // Confirm endpoint integration.
+            const res = await fetch(`${API_URL}/api/crawler/fetch`, {
+                headers: {
+                    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+                },
+                credentials: "include",
+            });
 
-        //     const crawlerJson = await res.json().catch(() => ({}));
+            const crawlerJson = await res.json().catch(() => ({}));
 
-        //     // Backend currently returns pages list; for now we build content payload from selection.
-        //     const selectedPagesFromBackend = Array.isArray(
-        //         crawlerJson?.pages
-        //     )
-        //         ? crawlerJson.pages.filter((p: any) =>
-        //             selectedPageUrls.includes(p.url)
-        //         )
-        //         : [];
+            // Backend currently returns pages list; for now we build content payload from selection.
+            const selectedPagesFromBackend = Array.isArray(
+                crawlerJson?.pages
+            )
+                ? crawlerJson.pages.filter((p: any) =>
+                    selectedPageUrls.includes(p.url)
+                )
+                : [];
 
-        //     setKnowledgeContent({
-        //         crawler: crawlerJson ?? null,
-        //         selectedPageUrls,
-        //         selectedPages: selectedPagesFromBackend,
-        //     });
+            setKnowledgeContent({
+                crawler: crawlerJson ?? null,
+                selectedPageUrls,
+                selectedPages: selectedPagesFromBackend,
+            });
 
-        //     setCurrentStep(3);
-        // } finally {
-        //     setIsStep2Fetching(false);
-        // }
+            // setCurrentStep(2);
+        } finally {
+            setIsStep2Fetching(false);
+        }
 
     };
 
@@ -330,7 +335,7 @@ export default function CreateChatbotPage() {
             <div className={`flex flex-col ${position === "left" && currentStep >= 4 ? "lg:flex-row-reverse" : "lg:flex-row"} gap-8 items-start`}>
                 <div className={`w-full ${currentStep >= 4 ? "lg:w-2/3" : "max-w-5xl"}`}>
                     {currentStep === 1 && <Step1Knowledge
-                        onNext={handleContinueFromStep2}
+                        onNext={handleNext}
                         url={urlToCrawl}
                         setUrl={setUrlToCrawl}
                         scanMode={scanMode}
@@ -341,6 +346,7 @@ export default function CreateChatbotPage() {
                     {currentStep === 2 && <Step2Pages
                         onNext={handleNext}
                         onBack={handleBack}
+                        setIsCrawling={setIsCrawling}
                         urlToCrawl={urlToCrawl}
                         isCrawling={isCrawling}
                         pages={pages}
