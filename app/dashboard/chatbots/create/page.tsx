@@ -12,6 +12,7 @@ import { Step5Welcome } from "./components/step-5-welcome";
 import { ChatbotPreview } from "./components/chatbot-preview";
 import { CreateChatbotPhaseModal } from "./components/create-chatbot-phase-modal";
 
+
 export default function CreateChatbotPage() {
     const params = useSearchParams();
     const chatbotId = params.get('id') || undefined
@@ -281,6 +282,30 @@ export default function CreateChatbotPage() {
                 initialMessage: welcomeMessage,
             };
 
+            if (chatbotId) {
+
+                
+
+                const updateRes = await fetch(`${API_URL}/api/chatbot/edit/${chatbotId}`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+                    },
+                    credentials: "include",
+                    body: JSON.stringify(payload),
+                });
+
+
+                if (!updateRes.ok) {
+                    const errJson = await updateRes.json().catch(() => ({}));
+                    throw new Error(errJson?.error || "Failed to create chatbot");
+                }
+
+                router.push("/dashboard/chatbots");
+                return
+            }
+
             const createRes = await fetch(`${API_URL}/api/chatbot/create`, {
                 method: "POST",
                 headers: {
@@ -315,7 +340,7 @@ export default function CreateChatbotPage() {
             />
             <div className="mb-8">
                 <h1 className="text-2xl font-semibold text-slate-900">
-                    {currentStep === 1 && "Create New Chatbot"}
+                    {currentStep === 1 && (chatbotId ? "Edit Chatbot" : "Create New Chatbot")}
                     {currentStep === 2 && "Crawling Website"}
                     {currentStep === 3 && "Customise Your Chatbot"}
                     {currentStep === 4 && "Customise Theme"}
@@ -385,6 +410,7 @@ export default function CreateChatbotPage() {
                         <Step5Welcome
                             onComplete={handleCreateChatbot}
                             onBack={handleBack}
+                            chatbotId={chatbotId}
                             welcomeMessage={welcomeMessage}
                             setWelcomeMessage={setWelcomeMessage}
                             isCreating={isCreating}
