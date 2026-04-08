@@ -19,6 +19,7 @@ export function Step1Knowledge({
     chatbotName,
     setChatbotName,
 }: Step1Props) {
+
     return (
         <>
             <div className="flex mb-5 justify-end pt-4 border-t border-slate-200">

@@ -1,13 +1,18 @@
+'use client'
 import { Bot, MessageSquare, Users, MoreVertical } from "lucide-react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 interface BotCardProps {
     name: string;
+    _id: string
 }
 
-export function BotCard({ name }: BotCardProps) {
+export function BotCard({ name, _id }: BotCardProps) {
+    const router = useRouter();
     return (
-        <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+        <div
+            onClick={() => router.push(`chatbots/create?id=${_id}`)}
+            className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md" >
             <div>
                 <div className="mb-4 flex items-center justify-between">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F8FAFC]">
@@ -25,8 +30,8 @@ export function BotCard({ name }: BotCardProps) {
             <div className="flex items-center justify-between mt-auto">
                 <span
                     className={`rounded-full px-3 py-1 text-xs font-medium ${status === "Active"
-                            ? "bg-teal-500/10 text-teal-600"
-                            : "bg-slate-100 text-slate-500"
+                        ? "bg-teal-500/10 text-teal-600"
+                        : "bg-slate-100 text-slate-500"
                         }`}
                 >
                     Active

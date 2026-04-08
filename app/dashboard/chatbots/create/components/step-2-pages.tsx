@@ -9,6 +9,10 @@ interface Step2Props {
   selectedPageUrls: string[];
   setSelectedPageUrls: Dispatch<SetStateAction<string[]>>;
   isProcessing?: boolean;
+  isCrawling?: boolean;
+  progress: number
+  pages: { id: number; title: string; url: string }[],
+  setPages: Dispatch<SetStateAction<{ id: number; title: string; url: string }[]>>,
 }
 
 export function Step2Pages({
@@ -17,117 +21,16 @@ export function Step2Pages({
   urlToCrawl,
   scanMode,
   selectedPageUrls,
+  pages,
+  setPages,
+  isCrawling,
+  progress,
   setSelectedPageUrls,
   isProcessing,
 }: Step2Props) {
-  const [progress, setProgress] = useState(0);
-  const [isCrawling, setIsCrawling] = useState(true);
-  const [pages, setPages] = useState<{ id: number; title: string; url: string }[]>([]);
   const [didInitSelection, setDidInitSelection] = useState(false);
 
-  useEffect(() => {
-    if (!urlToCrawl) {
-      setIsCrawling(false);
-      return;
-    }
 
-    setDidInitSelection(false);
-
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 95) return prev;
-        return prev + Math.floor(Math.random() * 10) + 1;
-      });
-    }, 500);
-
-    const startCrawling = async () => {
-      try {
-        const token = document.cookie
-          .split("; ")
-          .find((row) => row.startsWith("accessToken="))
-          ?.split("=")[1];
-
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/crawler/pages?url=${encodeURIComponent(
-            urlToCrawl
-          )}&mode=${scanMode || "full"}`,
-          {
-            headers: {
-              ...(token ? { Authorization: `Bearer ${token}` } : {}),
-            },
-            credentials: "include",
-          }
-        );
-
-        if (!response.body) return;
-
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder("utf-8");
-        let buffer = "";
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) {
-            setIsCrawling(false);
-            clearInterval(interval);
-            break;
-          }
-
-          buffer += decoder.decode(value, { stream: true });
-          const parts = buffer.split("\n\n");
-          buffer = parts.pop() || "";
-
-          for (const part of parts) {
-            if (part.includes("event: error")) {
-              setIsCrawling(false);
-              clearInterval(interval);
-              return;
-            }
-            if (part.includes("event: done")) {
-              setIsCrawling(false);
-              setProgress(100);
-              clearInterval(interval);
-              return;
-            }
-
-            if (part.startsWith("data: ")) {
-              try {
-                const jsonStr = part.replace("data: ", "").trim();
-                const newUrls: { urls: string[] } = JSON.parse(jsonStr);
-
-                if (newUrls.urls) {
-                  setPages((prev) => {
-                    const existingUrls = new Set(prev.map((p) => p.url));
-                    const added: typeof prev = [];
-                    let lastId = prev.length > 0 ? Math.max(...prev.map((p) => p.id)) : 0;
-
-                    newUrls.urls.forEach((u) => {
-                      if (!existingUrls.has(u)) {
-                        added.push({ id: ++lastId, title: "Crawled Page", url: u });
-                        existingUrls.add(u);
-                      }
-                    });
-                    setSelectedPageUrls([...prev, ...added].map(item => item.url))
-                    return [...prev, ...added];
-
-                  });
-                }
-              } catch (e) { }
-            }
-          }
-        }
-      } catch (err) {
-        setIsCrawling(false);
-        clearInterval(interval);
-      }
-    };
-
-    startCrawling();
-
-    return () => {
-      clearInterval(interval);
-    };
-  }, [urlToCrawl]);
 
   function getPageFromUrl(fullUrl: string) {
     try {
@@ -168,22 +71,6 @@ export function Step2Pages({
         </button>
       </div>
       <div className="rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
-
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-2">
-            <span className="font-medium text-slate-900">
-              {isCrawling ? "Crawling Website..." : "Crawling Complete"}
-            </span>
-            <span className="font-medium text-[#0B132B] transition-all">{progress}%</span>
-          </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-            <div
-              className="h-full bg-[#0B132B] rounded-full transition-all duration-300 ease-out"
-              style={{ width: `${progress}%` }}
-            ></div>
-          </div>
-        </div>
-
 
         <div className="mb-6">
           <p className="text-sm font-medium text-slate-700">
