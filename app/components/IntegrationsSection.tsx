@@ -104,7 +104,7 @@ export function IntegrationsSection() {
                   target.style.display = "none";
                   const parent = target.parentElement;
                   if (parent) {
-                    parent.innerHTML = `<span class="text-2xl font-bold text-[#2563eb]">${tool.icon}</span>`;
+                    parent.innerHTML = `<span class="text-2xl font-bold text-[#0754ff]">${tool.icon}</span>`;
                   }
                 }}
               />

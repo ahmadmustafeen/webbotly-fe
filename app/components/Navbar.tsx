@@ -27,7 +27,7 @@ const Navbar = () => {
       <div className="flex justify-between items-center w-11/12 mx-auto py-6 px-4 md:px-8">
      
         <Link href="/" className="flex justify-center items-center w-fit gap-x-2">
-          <Image src="/images/src/logo-with-title.png" alt="webbotly" width={200} height={40} className="" />
+          <Image src="/images/src/title-without-logo.png" alt="webbotly" width={200} height={40} className="" />
         </Link>
 
         

@@ -3,23 +3,23 @@
 import React from "react";
 
 const MapPinIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#0754ff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
     <circle cx="12" cy="9" r="2.5" />
   </svg>
 );
 
 const ChatIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#0754ff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-    <circle cx="9" cy="10" r="1" fill="#2563eb" />
-    <circle cx="12" cy="10" r="1" fill="#2563eb" />
-    <circle cx="15" cy="10" r="1" fill="#2563eb" />
+    <circle cx="9" cy="10" r="1" fill="#0754ff" />
+    <circle cx="12" cy="10" r="1" fill="#0754ff" />
+    <circle cx="15" cy="10" r="1" fill="#0754ff" />
   </svg>
 );
 
 const ReportIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#0754ff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
     <rect x="5" y="2" width="14" height="20" rx="2" />
     <line x1="9" y1="7" x2="15" y2="7" />
     <line x1="9" y1="11" x2="15" y2="11" />
@@ -28,7 +28,7 @@ const ReportIcon = () => (
 );
 
 const GlobeIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#0754ff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-10 h-10">
     <circle cx="12" cy="12" r="10" />
     <line x1="2" y1="12" x2="22" y2="12" />
     <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />

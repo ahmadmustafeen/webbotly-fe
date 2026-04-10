@@ -53,7 +53,7 @@ export function HowItWorks() {
             className="flex flex-col items-center text-center gap-5"
           >
 
-            <div className="w-16 h-16 rounded-full bg-[#2563eb] flex items-center justify-center text-white text-2xl font-extrabold shadow-lg shrink-0">
+            <div className="w-16 h-16 rounded-full bg-[#0754ff] flex items-center justify-center text-white text-2xl font-extrabold shadow-lg shrink-0">
               {step.number}
             </div>
 
@@ -65,7 +65,7 @@ export function HowItWorks() {
                 className="w-full h-48 sm:h-44 lg:h-52 object-cover"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src =
-                    `https://placehold.co/400x280/e0f2fe/2563eb?text=Step+${step.number}`;
+                    `https://placehold.co/400x280/e0f2fe/0754ff?text=Step+${step.number}`;
                 }}
               />
             </div>

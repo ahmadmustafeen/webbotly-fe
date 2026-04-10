@@ -35,7 +35,7 @@ const SettingsIcon = () => (
 
 const CheckIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6 shrink-0">
-    <circle cx="12" cy="12" r="10" fill="#2563eb" />
+    <circle cx="12" cy="12" r="10" fill="#0754ff" />
     <path d="M8 12.5l3 3 5-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );

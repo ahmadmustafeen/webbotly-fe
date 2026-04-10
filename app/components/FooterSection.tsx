@@ -62,7 +62,7 @@ export function FooterSection() {
                   <Link
                     key={link.label}
                     href={link.href}
-                    className="text-lg font-semibold text-gray-900 hover:text-[#2563eb] transition-colors duration-150"
+                    className="text-lg font-semibold text-gray-900 hover:text-[#0754ff] transition-colors duration-150"
                   >
                     {link.label}
                   </Link>

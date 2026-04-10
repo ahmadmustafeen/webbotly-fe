@@ -96,7 +96,7 @@ export function PricingSection() {
           <div
             key={plan.name}
             className={`relative rounded-2xl p-10 flex flex-col gap-7 ${plan.highlighted
-                ? "bg-[#2563eb] text-white shadow-2xl md:-mt-8 md:pb-20"
+                ? "bg-linear-to-r from-[#0754ff] to-[#1c97dd] text-white shadow-2xl md:-mt-8 md:pb-20"
                 : "bg-white text-gray-900 shadow-md min-h-150"
               }`}
           >
@@ -112,7 +112,7 @@ export function PricingSection() {
             <span
               className={`inline-block text-base font-semibold px-5 py-1 rounded-md w-fit ${plan.highlighted
                   ? "bg-white/20 text-white"
-                  : "bg-[#2563eb] text-white"
+                  : "bg-linear-to-r from-[#0754ff] to-[#1c97dd] text-white"
                 }`}
             >
               {plan.name}
@@ -147,7 +147,7 @@ export function PricingSection() {
                   <span
                     className={`shrink-0 w-6 h-6 rounded-full flex items-center justify-center ${plan.highlighted
                         ? "bg-white/20 text-white"
-                        : "bg-[#2563eb] text-white"
+                        : "bg-[#0754ff] text-white"
                       }`}
                   >
                     <Check size={11} strokeWidth={3} />
@@ -165,8 +165,8 @@ export function PricingSection() {
             {/* cta */}
             <button
               className={`mt-auto w-full py-4 rounded-xl font-semibold text-base transition-all duration-200 ${plan.highlighted
-                  ? "bg-white text-[#2563eb] hover:bg-blue-50"
-                  : "bg-[#2563eb] text-white hover:bg-blue-700"
+                  ? "bg-white text-[#0754ff] hover:bg-blue-50"
+                  : "bg-linear-to-r from-[#0754ff] to-[#1c97dd] text-white hover:bg-blue-700"
                 }`}
             >
               Continue

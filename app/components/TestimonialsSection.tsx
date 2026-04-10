@@ -115,7 +115,7 @@ export function TestimonialsSection() {
                   <span className="text-base font-semibold text-gray-900">
                     {t.author}
                   </span>
-                  <BadgeCheck size={16} className="text-[#2563eb]" />
+                  <BadgeCheck size={16} className="text-[#0754ff]" />
                 </div>
                 <p className="text-sm text-gray-500">{t.role}</p>
               </div>

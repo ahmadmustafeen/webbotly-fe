@@ -4,7 +4,7 @@ import Image from "next/image";
 export function StartupSection() {
   return (
     <section className="w-full px-3 sm:px-6 py-4 sm:py-8 bg-white">
-      <div className="relative max-w-7xl mx-auto bg-[#2563EB] rounded-2xl overflow-hidden px-6 sm:px-10 lg:px-14 py-8 sm:py-10 lg:py-14 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-0">
+      <div className="relative max-w-7xl mx-auto bg-linear-to-r from-[#0754ff] to-[#1c97dd] rounded-2xl overflow-hidden px-6 sm:px-10 lg:px-14 py-8 sm:py-10 lg:py-14 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-0">
 
         <div className="absolute top-0 right-0 hidden lg:block w-52 h-52 pointer-events-none z-20">
           {/* eslint-disable-next-line @next/next/no-img-element */}
