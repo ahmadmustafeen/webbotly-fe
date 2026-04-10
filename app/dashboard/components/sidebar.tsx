@@ -15,6 +15,7 @@ import {
     Menu
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 interface SidebarProps {
     isOpen: boolean;
@@ -59,23 +60,23 @@ export function Sidebar({ isOpen, onClose, isCollapsed, onToggleCollapse }: Side
             />
 
             <aside
-                className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#0B132B] text-slate-300 transition-all duration-300 ease-in-out lg:static lg:translate-x-0 ${isOpen ? "translate-x-0" : "-translate-x-full"
+                className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-black text-slate-300 transition-all duration-300 ease-in-out lg:static lg:translate-x-0 ${isOpen ? "translate-x-0" : "-translate-x-full"
                     } ${isCollapsed ? "w-20" : "w-64"}`}
             >
                 <div className="flex h-16 shrink-0 items-center px-6 transition-all duration-300 relative">
                     {!isCollapsed && (
                         <Link href="/dashboard/chatbots" className="text-xl font-semibold text-white truncate">
-                            Webbotly
+                            <Image src={'/images/src/title-without-logo.png'} width={170} height={200} alt="logo"/>
                         </Link>
                     )}
 
-                    <button onClick={onClose} className="lg:hidden text-slate-400 hover:text-white absolute right-4">
+                    <button onClick={onClose} className="lg:hidden text-white hover:text-white absolute right-4">
                         <X size={20} />
                     </button>
 
                     <button
                         onClick={onToggleCollapse}
-                        className={`hidden lg:flex text-slate-400 hover:text-white transition-transform duration-300 hover:scale-110 ${isCollapsed ? "w-full justify-center" : "absolute right-4"
+                        className={`hidden lg:flex text-white hover:text-white transition-transform duration-300 hover:scale-110 ${isCollapsed ? "w-full justify-center" : "absolute right-4"
                             }`}
                     >
                         {isCollapsed ? <Menu size={24} /> : <X size={20} />}
@@ -93,11 +94,11 @@ export function Sidebar({ isOpen, onClose, isCollapsed, onToggleCollapse }: Side
                                 className={`group flex items-center rounded-md py-3 text-sm font-medium transition-all duration-300 ${isCollapsed ? "justify-center px-0" : "px-3"
                                     } ${isActive
                                         ? "bg-[#1E293B] text-white"
-                                        : "text-slate-400 hover:bg-[#1E293B] hover:text-white"
+                                        : "text-white hover:bg-[#1E293B] hover:text-white"
                                     }`}
                             >
                                 <item.icon
-                                    className={`h-5 w-5 shrink-0 transition-colors duration-300 ${isActive ? "text-cyan-500" : "text-slate-400 group-hover:text-white"
+                                    className={`h-5 w-5 shrink-0 transition-colors duration-300 ${isActive ? "text-[#0754ff]" : "text-white group-hover:text-white"
                                         } ${!isCollapsed && "mr-3"}`}
                                 />
                                 {!isCollapsed && (
@@ -114,10 +115,10 @@ export function Sidebar({ isOpen, onClose, isCollapsed, onToggleCollapse }: Side
                     <button
                         onClick={handleLogout}
                         title={isCollapsed ? "Logout" : undefined}
-                        className={`group cursor-pointer flex w-full items-center rounded-md py-3 text-sm font-medium text-slate-400 transition-all duration-300 hover:bg-[#1E293B] hover:text-white ${isCollapsed ? "justify-center px-0" : "px-3"
+                        className={`group cursor-pointer flex w-full items-center rounded-md py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-[#1E293B] hover:text-white ${isCollapsed ? "justify-center px-0" : "px-3"
                             }`}
                     >
-                        <LogOut className={`h-5 w-5 shrink-0 text-slate-400 transition-colors duration-300 group-hover:text-white ${!isCollapsed && "mr-3"}`} />
+                        <LogOut className={`h-5 w-5 shrink-0 text-white transition-colors duration-300 group-hover:text-white ${!isCollapsed && "mr-3"}`} />
                         {!isCollapsed && <span className="truncate">Logout</span>}
                     </button>
                 </div>
