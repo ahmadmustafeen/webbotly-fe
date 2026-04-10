@@ -13,6 +13,7 @@ import {
   type Dispatch,
   type SetStateAction,
 } from "react";
+import { ButtonContinue } from "./ButtonContinue";
 
 interface Step3Props {
   onNext: () => void;
@@ -93,13 +94,10 @@ export function Step3Personality({
         >
           ← Back
         </button>
-        <button
+        <ButtonContinue
+          isLoading={isLoading || !selectedPersonalityId}
           onClick={onNext}
-          disabled={isLoading || !selectedPersonalityId}
-          className="rounded-lg  cursor-pointer bg-[#0B132B] px-6 py-2.5 font-medium text-white transition-colors hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:bg-slate-300"
-        >
-          Continue
-        </button>
+        />
       </div>
       <div className="rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
         <div className="mb-6">

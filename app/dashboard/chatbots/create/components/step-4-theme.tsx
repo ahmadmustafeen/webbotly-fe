@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Sun, Moon, Palette, Zap, Type } from "lucide-react";
+import { ButtonContinue } from "./ButtonContinue";
 
 interface Step4Props {
     onNext: () => void;
@@ -48,12 +49,9 @@ export function Step4Theme({
                 >
                     ← Back
                 </button>
-                <button
+                <ButtonContinue
                     onClick={onNext}
-                    className="rounded-lg bg-[#0B132B] cursor-pointer px-6 py-2.5 font-medium text-white transition-colors hover:bg-[#1E293B]"
-                >
-                    Continue
-                </button>
+                />
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
                 <div className="mb-8">

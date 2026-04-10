@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect, type Dispatch, type SetStateAction } from "react";
 import { FileText } from "lucide-react";
+import { ButtonContinue } from "./ButtonContinue";
 
 interface Step2Props {
   onNext: () => void;
@@ -154,14 +155,7 @@ export function Step2Pages({
         >
           ← Back
         </button>
-        <button
-          onClick={onNext}
-          disabled={isCrawling || isProcessing}
-          className={`rounded-lg px-6 py-2.5 font-medium text-white transition-colors ${isCrawling ? "bg-slate-300 cursor-not-allowed" : "bg-[#0B132B] hover:bg-[#1E293B]"
-            }`}
-        >
-          {isProcessing ? "Processing..." : "Continue"}
-        </button>
+         <ButtonContinue onClick={onNext} isLoading={!!isProcessing}/>
       </div>
       <div className="rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
 

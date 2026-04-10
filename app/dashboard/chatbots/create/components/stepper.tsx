@@ -23,7 +23,7 @@ export function Stepper({ currentStep }: StepperProps) {
                     <div key={step.num} className="flex items-center gap-2 whitespace-nowrap">
                         <div
                             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-medium ${isActive || isCompleted
-                                    ? "bg-[#0B132B] text-white border-0"
+                                    ? "bg-[#0754ff] text-white border-0"
                                     : "border border-slate-300 text-slate-400 bg-white"
                                 }`}
                         >

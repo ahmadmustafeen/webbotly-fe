@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { ButtonContinue } from "./ButtonContinue";
 
 interface Step5Props {
     onBack: () => void;
@@ -64,6 +65,10 @@ export function Step5Welcome({ onBack, onComplete, welcomeMessage, setWelcomeMes
                 >
                     ← Back
                 </button>
+                <ButtonContinue
+                    onClick={onComplete}
+                    isLoading={isCreating}
+                />
                 <button
                     onClick={onComplete}
                     disabled={isCreating}
