@@ -69,7 +69,6 @@ export function Step2Pages({
             headers: {
               ...(token ? { Authorization: `Bearer ${token}` } : {}),
             },
-            credentials: "include",
           }
         );
 

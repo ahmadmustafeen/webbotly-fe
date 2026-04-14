@@ -25,7 +25,7 @@ const ContactForm: React.FC = () => {
 
   const handleSubmit = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    console.log(form);
+    // console.log(form);
   };
 
   return (

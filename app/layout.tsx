@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
+// @ts-expect-error
 import "./globals.css";
 
 const inter = Inter({

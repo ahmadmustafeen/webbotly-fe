@@ -58,14 +58,11 @@ export function CreateChatbot({ token }: { token?: string }) {
                     "Content-Type": "application/json",
                     ...(token ? { Authorization: `Bearer ${token}` } : {}),
                 },
-                credentials: "include",
             });
 
             const data = await res.json()
-            console.log({ data });
             const { chatbot } = data
             const { content, initialMessage, personality, theme, name } = chatbot || {}
-            console.log({ chatbot: chatbot.personalityId });
 
 
 
@@ -91,14 +88,10 @@ export function CreateChatbot({ token }: { token?: string }) {
     }
     function getBaseUrl(url: string): string {
         const parsed = new URL(url);
-        console.log({ url });
-
         return parsed.origin;
     }
     useEffect(() => {
         if (chatbotId) {
-            console.log({ chatbotId });
-
             fetchChatbot(chatbotId)
         }
 
@@ -154,7 +147,6 @@ export function CreateChatbot({ token }: { token?: string }) {
                         "Content-Type": "application/json",
                         ...(token ? { Authorization: `Bearer ${token}` } : {}),
                     },
-                    credentials: "include",
                     body: JSON.stringify(payload),
                 });
 
@@ -174,7 +166,6 @@ export function CreateChatbot({ token }: { token?: string }) {
                     "Content-Type": "application/json",
                     ...(token ? { Authorization: `Bearer ${token}` } : {}),
                 },
-                credentials: "include",
                 body: JSON.stringify(payload),
             });
 

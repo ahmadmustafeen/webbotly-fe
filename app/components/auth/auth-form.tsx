@@ -52,7 +52,6 @@ export default function AuthForm({ variant }: AuthFormProps) {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}${endpoint}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "include",
         body: JSON.stringify(body)
       });
       
@@ -125,13 +124,13 @@ export default function AuthForm({ variant }: AuthFormProps) {
       </div>
 
       <div className="w-full lg:w-1/2 min-h-auto lg:min-h-screen bg-[#f9fafb] flex items-center justify-center px-6 py-9 lg:px-16 lg:py-12 box-border">
-        <div className="w-full max-w-[440px] mx-auto">
+        <div className="w-full max-w-110 mx-auto">
           {/* Title */}
-          <h1 className="text-[1.75rem] lg:text-[2.2rem] font-bold text-gray-900 text-center mb-[30px] mt-0">
+          <h1 className="text-[1.75rem] lg:text-[2.2rem] font-bold text-gray-900 text-center mb-7.5 mt-0">
             {title}
           </h1>
 
-          <button
+          {/* <button
             type="button"
             onClick={() => console.log("Google sign-in")}
             className="w-[82%] flex items-center justify-center gap-2.5 px-4 py-3 bg-white border border-gray-300 rounded-lg text-base font-medium text-gray-700 cursor-pointer shadow-sm box-border mx-auto"
@@ -140,10 +139,9 @@ export default function AuthForm({ variant }: AuthFormProps) {
             Continue with Google
           </button>
 
-          {/* OR */}
           <div className="text-center my-5 mx-auto text-base text-gray-900 font-medium w-[82%]">
             OR
-          </div>
+          </div> */}
 
           {!isLogin && (
             <div className="flex gap-2 w-[82%] mx-auto mb-3.5">

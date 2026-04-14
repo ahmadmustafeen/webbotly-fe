@@ -2,11 +2,14 @@
 import { Search, ChevronDown } from "lucide-react";
 import { BotCard } from "../dashboard/components/bot-card";
 import { AddBotCard } from "../dashboard/components/add-bot-card";
+import { CopyBlock } from 'react-code-blocks';
+
 import { useEffect, useState } from "react";
 
 
 export default function ChatbotsPage({ token }: { token?: string }) {
     const [chatbots, setChatbots] = useState([]);
+    const [integrateId, setIntegrateId] = useState('')
 
 
     const fetchChatbots = async () => {
@@ -18,7 +21,6 @@ export default function ChatbotsPage({ token }: { token?: string }) {
                     "Content-Type": "application/json",
                     ...(token ? { Authorization: `Bearer ${token}` } : {}),
                 },
-                credentials: "include",
             });
 
             const data = await res.json()
@@ -35,9 +37,61 @@ export default function ChatbotsPage({ token }: { token?: string }) {
         fetchChatbots()
     }, [])
 
+    const toggleModal = (id: string) => {
+        setIntegrateId(id)
+    }
+
 
     return (
         <div className="p-6 md:p-8 lg:p-10">
+            {integrateId ? <div className="fixed inset-0 z-999 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+                <div className="relative w-[95%] max-w-2xl bg-white rounded-2xl shadow-xl p-6 md:p-8">
+
+                    <button
+                        onClick={() => setIntegrateId('')}
+                        className="absolute cursor-pointer top-4 right-4 text-gray-400 hover:text-black text-lg"
+                    >
+                        ✕
+                    </button>
+
+                    {/* Header */}
+                    <h2 className="text-xl md:text-2xl font-semibold mb-2">
+                        Add chatbot to your website
+                    </h2>
+
+                    <p className="text-sm text-gray-600 mb-6">
+                        Copy and paste this code into your website before the closing{" "}
+                        <code>&lt;/body&gt;</code> tag.
+                    </p>
+
+                    {/* Code Block */}
+                    <div className="rounded-lg overflow-hidden border">
+                        <CopyBlock
+                            text={`<iframe 
+  src="${process.env.NEXT_PUBLIC_IFRAME_SRC}?chatbotId=${integrateId}"
+style={{
+    position: 'fixed',
+    bottom: 0,
+    right: 0,
+    width: '400px',
+    height: '600px',
+    border: 'none',
+    zIndex: '9999',
+    }}
+></iframe>`}
+                            language="html"
+                            showLineNumbers={false}
+                            wrapLongLines
+                        />
+                    </div>
+
+                    {/* Footer Tip */}
+                    <div className="mt-4 text-xs text-gray-500">
+                        💡 You can adjust width and height based on your design.
+                    </div>
+
+                </div>
+            </div> : null}
             <div className="mb-8">
                 <h1 className="text-2xl font-semibold text-slate-900">My Chatbots</h1>
                 <p className="mt-1 text-sm text-slate-500">
@@ -71,7 +125,7 @@ export default function ChatbotsPage({ token }: { token?: string }) {
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 <AddBotCard />
                 {chatbots.map((bot: { _id: string, name: string }) => (
-                    <BotCard key={bot._id} {...bot} />
+                    <BotCard key={bot._id} {...bot} toggleModal={toggleModal} />
                 ))}
             </div>
         </div>

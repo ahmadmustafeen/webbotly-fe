@@ -54,28 +54,6 @@ export function Step4Theme({
                 />
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
-                <div className="mb-8">
-                    <h2 className="mb-4 text-lg font-medium text-slate-900">Select Theme</h2>
-                    <div className="flex border-b border-slate-200">
-                        {themeOptions.map((theme) => {
-                            const isActive = activeTheme === theme.id;
-                            return (
-                                <button
-                                    key={theme.id}
-                                    onClick={() => setActiveTheme(theme.id)}
-                                    className={`flex flex-1 flex-col items-center justify-center gap-2 border-t-2 pb-4 pt-4 transition-colors ${isActive
-                                        ? "border-[#0B132B] text-[#0B132B]"
-                                        : "border-transparent text-slate-400 hover:text-slate-600"
-                                        }`}
-                                >
-                                    <theme.icon className="h-5 w-5" />
-                                    <span className="text-sm font-medium">{theme.label}</span>
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
-
                 <div className="mb-8 space-y-6">
                     <div>
                         <label className="mb-2 block text-sm font-medium text-slate-900">Primary Color</label>
