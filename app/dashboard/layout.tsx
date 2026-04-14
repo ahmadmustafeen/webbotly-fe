@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Menu } from "lucide-react";
 import { Sidebar } from "./components/sidebar";
+import { Analytics } from "@vercel/analytics/next";
 
 export default function DashboardLayout({
     children,
@@ -14,6 +15,7 @@ export default function DashboardLayout({
 
     return (
         <div className="flex h-screen overflow-hidden bg-slate-50 text-slate-900">
+            <Analytics />
             <Sidebar
                 isOpen={sidebarOpen}
                 onClose={() => setSidebarOpen(false)}
