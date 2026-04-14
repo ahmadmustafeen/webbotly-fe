@@ -21,9 +21,8 @@ export default function Home() {
       <PricingSection />
       <TestimonialsSection />
       <FAQSection />
-
       <iframe
-        src="https://chat.webbotly.com?chatbotId=69de5c3e931ee50b7e532ab9"
+        src="https://chat.webbotly.com?chatbotId=69de6759aea3b7bae68ba76f"
         style={{
           position: 'fixed',
           bottom: 0,
