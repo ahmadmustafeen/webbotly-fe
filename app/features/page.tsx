@@ -1,7 +1,7 @@
 "use client";
 
 import { Navbar, FooterSection, DashboardVisual } from "../components";
-import { NewsletterSection } from "../components/about";
+// import { NewsletterSection } from "../components/about";
 import EmpowerBusinessDaily from "../components/features/EmpowerBusinessDaily";
 import FeatHero from "../components/features/feat-hero";
 import FeatTestimonial from "../components/features/feat-testimonial";
@@ -14,19 +14,19 @@ export default function FeaturesPage() {
         <div className="min-h-screen bg-white font-sans">
             <Navbar />
             <FeatHero />
-             <DashboardVisual
-        imageSrc="/images/hero-four.png"
-        imageAlt="Dashboard Image"
-      />
-            <OurClients/>
-             <UnlockingGrowthPotential/>
+            <DashboardVisual
+                imageSrc="/images/hero-four.png"
+                imageAlt="Dashboard Image"
+            />
+            <OurClients />
+            <UnlockingGrowthPotential />
             <FeatTestimonial />
-             <PowerfulIntegrationSolution/>
-     
-      <EmpowerBusinessDaily/>
-                  <NewsletterSection />
-      
-             
+            <PowerfulIntegrationSolution />
+
+            <EmpowerBusinessDaily />
+            {/* <NewsletterSection /> */}
+
+
             <FooterSection />
         </div>
     );

@@ -1,7 +1,7 @@
 "use client";
 
 import { Navbar, FooterSection } from "../components";
-import { AboutHero, CoreValues, TeamSection, DiscoverSection, NewsletterSection, GetInTouchSection } from "../components/about";
+import { AboutHero, CoreValues, DiscoverSection, GetInTouchSection } from "../components/about";
 
 
 
@@ -15,7 +15,7 @@ export default function AboutPage() {
             <CoreValues />
             <DiscoverSection />
             <GetInTouchSection />
-            <NewsletterSection />
+            {/* <NewsletterSection /> */}
             <FooterSection />
         </div>
     );

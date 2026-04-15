@@ -1,7 +1,10 @@
+'use client'
 import { MoveUpRight, Star } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 
 
 const Hero = () => {
+    const router = useRouter()
     return <div className="text-black py-14 flex justify-center items-center flex-col px-4">
         <div className='flex justify-center items-center gap-x-2 border-blue-500 border rounded-full py-1 px-2'>
             <Star size={14} fill='#FDC800' className='text-yellow-400' />
@@ -16,7 +19,9 @@ const Hero = () => {
             and guides them toward the right actions—boosting conversions and streamlining support effortlessly.
         </h3>
         <div className='flex flex-col sm:flex-row gap-4 pt-12 items-center'>
-            <button className='bg-linear-to-r from-[#0754ff] to-[#1c97dd] cursor-pointer px-6 py-4 rounded-lg flex gap-x-3 justify-center items-center w-full sm:w-auto'>
+            <button className='bg-linear-to-r from-[#0754ff] to-[#1c97dd] cursor-pointer px-6 py-4 rounded-lg flex gap-x-3 justify-center items-center w-full sm:w-auto'
+                onClick={() => router.push('/sign-up')}
+            >
                 <p className='font-semibold text-lg text-white'>
                     Get Started
                 </p>
@@ -24,13 +29,12 @@ const Hero = () => {
                     <MoveUpRight className='text-blue-500' size={18} />
                 </div>
             </button>
-            <button className='text-blue-500 bg-white cursor-pointer border-blue-500 border px-6 py-4 rounded-lg flex gap-x-3 justify-center items-center w-full sm:w-auto'>
+            <button
+                onClick={() => router.push('/about')}
+                className='text-blue-500 bg-white cursor-pointer border-blue-500 border px-6 py-4 rounded-lg flex gap-x-3 justify-center items-center w-full sm:w-auto'>
                 <p className='font-semibold text-lg text-black'>
                     Learn More
                 </p>
-                <div className='p-1 rounded-lg bg-blue-500'>
-                    <MoveUpRight className='text-white' size={18} />
-                </div>
             </button>
         </div>
 

@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
 import { ClipboardList, GitBranch } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export function CoreValues() {
+    const router = useRouter()
     return (
         <section className="bg-[#F9F9FA] px-4 sm:px-6 md:px-10 py-8 sm:py-12 md:py-16">
             <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 md:gap-8">
@@ -66,7 +67,9 @@ export function CoreValues() {
                         <p className="text-gray-900 text-sm sm:text-base md:text-lg leading-relaxed mb-6 sm:mb-7 md:mb-8">
                             Start building your intelligent AI chatbot today and unlock your business’s full potential.
                         </p>
-                        <button className="bg-blue-600 hover:bg-blue-700 active:scale-95 transition-all text-white text-sm sm:text-base font-semibold px-7 sm:px-8 md:px-10 py-3 sm:py-3.5 rounded-lg sm:rounded-xl w-full sm:w-auto">
+                        <button
+                            onClick={() => router.push("/sign-in")}
+                            className="bg-blue-600 cursor-pointer hover:bg-blue-700 active:scale-95 transition-all text-white text-sm sm:text-base font-semibold px-7 sm:px-8 md:px-10 py-3 sm:py-3.5 rounded-lg sm:rounded-xl w-full sm:w-auto">
                             Sign in
                         </button>
                     </div>

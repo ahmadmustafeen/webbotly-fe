@@ -1,5 +1,6 @@
 import { Check, Gem } from "lucide-react";
 import { HeadingWithSub } from './HeadingWithSub';
+import { useRouter } from "next/navigation";
 
 interface PricingFeature {
   text: string;
@@ -59,6 +60,7 @@ const plans: PricingPlan[] = [
   },
 ];
 export function PricingSection() {
+  const router = useRouter()
   return (
     <section
       className="relative w-full px-4 py-28 sm:px-6 lg:px-8 overflow-hidden"
@@ -84,8 +86,10 @@ export function PricingSection() {
           subHeading="Pricing"
           heading="Pricing Plans for Every Business"
         />
+        <button onClick={() => router.push("/sign-up")} className=" rounded-lg px-5 py-2 bg-blue-600 cursor-pointer">Try Beta version for free</button>
+
         <p className="text-gray-600 max-w-xl mx-auto text-base sm:text-lg leading-relaxed mt-5">
-          Choose a plan that fits your needs at every stage of growth. 
+          Choose a plan that fits your needs at every stage of growth.
           Our flexible pricing makes it easy to launch, scale, and get the most out of your AI chatbot—quickly and effortlessly.
         </p>
       </div>
@@ -96,8 +100,8 @@ export function PricingSection() {
           <div
             key={plan.name}
             className={`relative rounded-2xl p-10 flex flex-col gap-7 ${plan.highlighted
-                ? "bg-linear-to-r from-[#0754ff] to-[#1c97dd] text-white shadow-2xl md:-mt-8 md:pb-20"
-                : "bg-white text-gray-900 shadow-md min-h-150"
+              ? "bg-linear-to-r from-[#0754ff] to-[#1c97dd] text-white shadow-2xl md:-mt-8 md:pb-20"
+              : "bg-white text-gray-900 shadow-md min-h-150"
               }`}
           >
             {/* badge */}
@@ -111,8 +115,8 @@ export function PricingSection() {
             {/* plan-name */}
             <span
               className={`inline-block text-base font-semibold px-5 py-1 rounded-md w-fit ${plan.highlighted
-                  ? "bg-white/20 text-white"
-                  : "bg-linear-to-r from-[#0754ff] to-[#1c97dd] text-white"
+                ? "bg-white/20 text-white"
+                : "bg-linear-to-r from-[#0754ff] to-[#1c97dd] text-white"
                 }`}
             >
               {plan.name}
@@ -146,8 +150,8 @@ export function PricingSection() {
                 <li key={feature.text} className="flex items-center gap-3">
                   <span
                     className={`shrink-0 w-6 h-6 rounded-full flex items-center justify-center ${plan.highlighted
-                        ? "bg-white/20 text-white"
-                        : "bg-[#0754ff] text-white"
+                      ? "bg-white/20 text-white"
+                      : "bg-[#0754ff] text-white"
                       }`}
                   >
                     <Check size={11} strokeWidth={3} />
@@ -164,10 +168,12 @@ export function PricingSection() {
 
             {/* cta */}
             <button
-              className={`mt-auto w-full py-4 rounded-xl font-semibold text-base transition-all duration-200 ${plan.highlighted
-                  ? "bg-white text-[#0754ff] hover:bg-blue-50"
-                  : "bg-linear-to-r from-[#0754ff] to-[#1c97dd] text-white hover:bg-blue-700"
-                }`}
+              disabled
+              className={`mt-auto disabled:bg-gray-300 w-full py-4 disabled:cursor-not-allowed rounded-xl font-semibold text-base transition-all duration-200`}
+            //  ${plan.highlighted
+            // ? "bg-white text-[#0754ff] hover:bg-blue-50 disabled:bg-gray-300"
+            // : "bg-linear-to-r from-[#0754ff] to-[#1c97dd] text-white hover:bg-blue-700 disabled:bg-gray-300"
+            // }
             >
               Continue
             </button>

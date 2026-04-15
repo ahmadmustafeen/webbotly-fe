@@ -1,6 +1,9 @@
 "use client";
 
-import { DashboardVisual, Hero, Navbar, HowItWorks, IntegrationsSection, PricingSection, TestimonialsSection, FAQSection, FooterSection, StartupSection } from './components';
+import {
+  DashboardVisual, Hero, Navbar, HowItWorks, IntegrationsSection, PricingSection,
+  FAQSection, FooterSection, StartupSection
+} from './components';
 
 
 
@@ -19,7 +22,6 @@ export default function Home() {
       <HowItWorks />
       <StartupSection />
       <PricingSection />
-      <TestimonialsSection />
       <FAQSection />
       <iframe
         src="https://chat.webbotly.com?chatbotId=69de6759aea3b7bae68ba76f"

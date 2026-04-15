@@ -3,9 +3,9 @@
 import { Navbar, FooterSection } from "../components";
 import PricingPageMain from "../components/pricing/pricing-page";
 import PricingFeature from "../components/pricing/PricingFeature";
-import ClientsReview from "../components/pricing/ClientsReview";
+// import ClientsReview from "../components/pricing/ClientsReview";
 import FAQPricingSection from "../components/pricing/FAQPricingSection";
-import { NewsletterSection } from "../components/about";
+// import { NewsletterSection } from "../components/about";
 
 export default function PricingPage() {
     return (
@@ -13,10 +13,9 @@ export default function PricingPage() {
             <Navbar />
             <PricingPageMain />
             <PricingFeature />
-            <ClientsReview />
+            {/* <ClientsReview /> */}
             <FAQPricingSection />
-                        <NewsletterSection />
-            
+            {/* <NewsletterSection /> */}
             <FooterSection />
         </div>
     );

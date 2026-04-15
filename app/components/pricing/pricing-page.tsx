@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 interface Plan {
   name: string;
@@ -108,7 +109,7 @@ const PricingCard: React.FC<{ plan: Plan; isYearly: boolean }> = ({ plan, isYear
       </ul>
 
       <div className="border-t border-gray-200 -mx-8 px-8 pt-6 pb-0 mt-2" style={{ backgroundColor: "#F9F9FA" }}>
-        <button className="w-full py-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-base font-semibold rounded-xl transition">
+        <button disabled className="w-full disabled:bg-gray-300 disabled:cursor-not-allowed py-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-base font-semibold rounded-xl transition">
           Get started
         </button>
       </div>
@@ -118,11 +119,13 @@ const PricingCard: React.FC<{ plan: Plan; isYearly: boolean }> = ({ plan, isYear
 
 const PricingPage: React.FC = () => {
   const [isYearly, setIsYearly] = useState(false);
+  const router = useRouter()
 
   return (
     <main className="min-h-screen bg-blue-50 px-3 md:px-10 py-14">
       <div className="text-center mb-10">
-        <p className="text-gray-500 text-lg md:text-xl mb-2">Find the ideal plan</p>
+        {/* <p className="text-gray-500 text-lg md:text-xl mb-2">Find the ideal plan</p> */}
+        <button onClick={() => router.push("/sign-up")} className=" rounded-lg px-5 py-2 bg-blue-600 cursor-pointer">Try Beta version for free</button>
         <h1 className="text-5xl md:text-6xl font-semibold tracking-tighter text-gray-900 mb-4">
           Pick your perfect package
         </h1>
@@ -134,6 +137,7 @@ const PricingPage: React.FC = () => {
           <span>Cancel anytime</span>
         </div>
       </div>
+
 
       <div className="flex justify-end max-w-300 mx-auto mb-6 pr-1">
         <div className="relative">

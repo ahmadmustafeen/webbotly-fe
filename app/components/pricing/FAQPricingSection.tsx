@@ -68,7 +68,7 @@ const FAQPricingSection: React.FC = () => {
         </p>
 
         <div className="flex flex-col lg:flex-row gap-8 items-start">
-          <div className="flex flex-col gap-4 w-full lg:max-w-[600px]">
+          <div className="flex flex-col gap-4 w-full">
             {faqs.map((item, index) => (
               <AccordionItem
                 key={item.question}
@@ -79,7 +79,7 @@ const FAQPricingSection: React.FC = () => {
             ))}
           </div>
 
-          <div className="w-full lg:flex-1 bg-gray-100 rounded-2xl p-10 flex flex-col items-center text-center gap-5 flex-shrink-0">
+          {/* <div className="w-full lg:flex-1 bg-gray-100 rounded-2xl p-10 flex flex-col items-center text-center gap-5 flex-shrink-0">
             <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shadow-sm">
               <MessageSquare className="w-8 h-8 text-blue-600" />
             </div>
@@ -93,7 +93,7 @@ const FAQPricingSection: React.FC = () => {
               Find your answers here
               <ClipboardList className="w-5 h-5" />
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

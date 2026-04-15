@@ -20,13 +20,13 @@ const contacts: ContactItem[] = [
     value: "hi@webbotly.com",
     href: "mailto:hi@webbotly.com",
   },
-  
+
   {
     icon: <Phone className="w-5 h-5 text-white" />,
     label: "Phone",
     description: "Mon-Fri from 8am to 5pm.",
     value: "+92 (322) 630-9612",
-    href: "tel:+15550000000",
+    href: "tel:+923226309612",
   },
 ];
 

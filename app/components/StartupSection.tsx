@@ -1,7 +1,10 @@
+'use client'
 import { MoveUpRight } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 export function StartupSection() {
+  const router = useRouter()
   return (
     <section className="w-full px-3 sm:px-6 py-4 sm:py-8 bg-white">
       <div className="relative max-w-7xl mx-auto bg-linear-to-r from-[#0754ff] to-[#1c97dd] rounded-2xl overflow-hidden px-6 sm:px-10 lg:px-14 py-8 sm:py-10 lg:py-14 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-0">
@@ -24,7 +27,9 @@ export function StartupSection() {
             whitespace-nowrap">
             Build and deploy<br />your AI chatbot<br />in minutes.
           </h1>
-          <button className='text-blue-500 bg-white border-blue-500 border px-6 py-4 rounded-lg flex gap-x-3 justify-center items-center'>
+          <button
+            onClick={() => router.push("/sign-in")}
+            className='text-blue-500 cursor-pointer bg-white border-blue-500 border px-6 py-4 rounded-lg flex gap-x-3 justify-center items-center'>
             <p className='font-semibold text-lg text-blue-600'>
               Get Started
             </p>

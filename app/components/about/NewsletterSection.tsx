@@ -25,7 +25,7 @@ export default function NewsletterSection() {
               <Image src="/svg/rocket.svg" alt="" aria-hidden width={80} height={110} />
             </div>
 
-            <div className="text-center max-w-xl mx-auto">
+            {/* <div className="text-center max-w-xl mx-auto">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-900 leading-tight mb-3 sm:mb-4">
                 Experience the Future of AI Chatbots – Try Webbotly Today!
               </h2>
@@ -66,7 +66,7 @@ export default function NewsletterSection() {
                 </a>
                 .
               </p>
-            </div>
+            </div> */}
 
           </div>
         </div>
