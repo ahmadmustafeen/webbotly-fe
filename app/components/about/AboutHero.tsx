@@ -42,9 +42,9 @@ export function AboutHero() {
                     </div> */}
                 </div>
 
-                <div className="w-full h-70 sm:h-90 md:h-105 lg:h-120 rounded-2xl overflow-hidden bg-gray-100">
+                <div className="w-full rounded-2xl overflow-hidden">
                     <Image
-                        src="/images/hero-about.jpg"
+                        src="/images/src/webbotly.png"
                         alt="Team working together"
                         width={900}
                         height={600}
