@@ -25,7 +25,7 @@ export function AboutHero() {
                         Turn your website into a 24/7 intelligent assistant. Our AI chatbot engages visitors, answers questions, and guides them toward the right actions—boosting conversions and streamlining support effortlessly.
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-6 sm:gap-10">
+                    {/* <div className="flex flex-wrap items-center gap-6 sm:gap-10">
                         <div className="flex items-center gap-3">
                             <span className="text-4xl sm:text-5xl font-black text-gray-900">4.8</span>
                             <div className="flex flex-col gap-0.5">
@@ -39,7 +39,7 @@ export function AboutHero() {
                                 <span className="text-sm sm:text-base text-gray-500 font-medium whitespace-nowrap">Best rated company</span>
                             </div>
                         </div>
-                    </div>
+                    </div> */}
                 </div>
 
                 <div className="w-full h-70 sm:h-90 md:h-105 lg:h-120 rounded-2xl overflow-hidden bg-gray-100">
