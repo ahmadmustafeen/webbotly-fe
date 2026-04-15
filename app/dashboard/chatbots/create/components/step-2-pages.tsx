@@ -56,6 +56,7 @@ export function Step2Pages({
 
     const startCrawling = async () => {
       try {
+        setIsCrawling(true)
         const token = document.cookie
           .split("; ")
           .find((row) => row.startsWith("accessToken="))
@@ -154,7 +155,7 @@ export function Step2Pages({
         >
           ← Back
         </button>
-         <ButtonContinue onClick={onNext} isLoading={!!isProcessing}/>
+        <ButtonContinue onClick={onNext} isLoading={!!isProcessing || !!isCrawling} />
       </div>
       <div className="rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
 
