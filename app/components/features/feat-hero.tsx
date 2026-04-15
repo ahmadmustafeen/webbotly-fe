@@ -94,7 +94,7 @@ const FeatHero: React.FC = () => (
 
       <div className="flex flex-col sm:flex-row items-center gap-3 xs:gap-4 sm:gap-5 md:gap-6 mt-1 xs:mt-2">
         <AvatarStack />
-        <RatingBadge />
+        {/* <RatingBadge /> */}
       </div>
     </div>
   </section>
