@@ -38,20 +38,6 @@ export default function Home() {
       <StartupSection />
       <PricingSection />
       <FAQSection />
-      <iframe
-        src="https://chat.webbotly.com?chatbotId=69de6759aea3b7bae68ba76f"
-        style={{
-          position: 'fixed',
-          bottom: 0,
-          right: 0,
-          width: isOpen ? '424px' : '350px',
-          height: isOpen ? '482px' : '150px',
-          border: 'none',
-          zIndex: 9999,
-          transition: 'all 0.3s ease',
-        }}
-      ></iframe>
-
       <FooterSection />
     </div>
   );
