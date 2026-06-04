@@ -67,18 +67,34 @@ export default function ChatbotsPage({ token }: { token?: string }) {
                     {/* Code Block */}
                     <div className="rounded-lg overflow-hidden border">
                         <CopyBlock
-                            text={`<iframe 
-  src="${process.env.NEXT_PUBLIC_IFRAME_SRC}?chatbotId=${integrateId}"
-style={{
-    position: 'fixed',
-    bottom: 0,
-    right: 0,
-    width: '400px',
-    height: '600px',
-    border: 'none',
-    zIndex: '9999',
-    }}
-></iframe>`}
+                            text={`<script>
+  (function() {
+    var iframe = document.createElement('iframe');
+    iframe.src = "${process.env.NEXT_PUBLIC_IFRAME_SRC}?chatbotId=${integrateId}";
+    iframe.style.position = 'fixed';
+    iframe.style.bottom = '0';
+    iframe.style.right = '0';
+    iframe.style.width = '350px';
+    iframe.style.height = '150px';
+    iframe.style.border = 'none';
+    iframe.style.zIndex = '999999';
+    iframe.style.transition = 'all 0.3s ease';
+    iframe.id = 'webbotly-chat-iframe';
+    document.body.appendChild(iframe);
+
+    window.addEventListener('message', function(e) {
+      if (e.data && e.data.type === 'webbotly-chat') {
+        if (e.data.isOpen) {
+          iframe.style.width = '424px';
+          iframe.style.height = '482px';
+        } else {
+          iframe.style.width = '350px';
+          iframe.style.height = '150px';
+        }
+      }
+    });
+  })();
+</script>`}
                             language="html"
                             showLineNumbers={false}
                             wrapLongLines
