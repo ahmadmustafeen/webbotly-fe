@@ -45,7 +45,7 @@ export default function ChatbotsPage({ token }: { token?: string }) {
     return (
         <div className="p-6 md:p-8 lg:p-10">
             {integrateId ? <div className="fixed inset-0 z-999 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-                <div className="relative w-[95%] max-w-2xl bg-white rounded-2xl shadow-xl p-6 md:p-8">
+                <div className="relative w-[95%] max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-xl p-6 md:p-8">
 
                     <button
                         onClick={() => setIntegrateId('')}
