@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import {
   DashboardVisual, Hero, Navbar, HowItWorks, IntegrationsSection, PricingSection,
   FAQSection, FooterSection, StartupSection
@@ -8,6 +9,20 @@ import {
 
 
 export default function Home() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (event.data && event.data.type === "webbotly-chat") {
+        setIsOpen(event.data.isOpen);
+      }
+    };
+    window.addEventListener("message", handleMessage);
+    return () => {
+      window.removeEventListener("message", handleMessage);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-white font-sans">
       <Navbar />
@@ -29,10 +44,11 @@ export default function Home() {
           position: 'fixed',
           bottom: 0,
           right: 0,
-          width: '400px',
-          height: '600px',
+          width: isOpen ? '424px' : '350px',
+          height: isOpen ? '482px' : '150px',
           border: 'none',
-          zIndex: '9999',
+          zIndex: 9999,
+          transition: 'all 0.3s ease',
         }}
       ></iframe>
 
