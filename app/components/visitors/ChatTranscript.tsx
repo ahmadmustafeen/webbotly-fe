@@ -1,7 +1,7 @@
 'use client'
 
-import { useRef, useEffect } from "react";
-import { X, Loader2, Bot, ShieldAlert } from "lucide-react";
+import { useRef, useEffect, useState } from "react";
+import { X, Calendar, Loader2, Bot, ShieldAlert, Archive } from "lucide-react";
 import { Chatbot, ChatSession, ChatMessage } from "./types";
 
 interface ChatTranscriptProps {
@@ -11,6 +11,10 @@ interface ChatTranscriptProps {
     activeChatbot: Chatbot | undefined;
     messages: ChatMessage[];
     loading: boolean;
+    token?: string;
+    isArchivePage?: boolean;
+    onArchive?: (sessionId: string) => void;
+    onUnarchive?: (sessionId: string) => void;
 }
 
 export default function ChatTranscript({
@@ -20,8 +24,13 @@ export default function ChatTranscript({
     activeChatbot,
     messages,
     loading,
+    token,
+    isArchivePage = false,
+    onArchive,
+    onUnarchive,
 }: ChatTranscriptProps) {
     const chatEndRef = useRef<HTMLDivElement | null>(null);
+    const [archiving, setArchiving] = useState(false);
     const botTheme = activeChatbot?.theme;
 
     useEffect(() => {
@@ -40,6 +49,64 @@ export default function ChatTranscript({
             hour: "2-digit",
             minute: "2-digit",
         });
+    };
+
+    const handleToggleArchive = async () => {
+        if (!activeChatbot || archiving) return;
+        setArchiving(true);
+        try {
+            const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+            
+            const currentArchived: string[] = activeChatbot.theme?.archivedSessions || [];
+            let updatedArchived: string[];
+            
+            if (isArchivePage) {
+                // Remove from archived sessions
+                updatedArchived = currentArchived.filter((id) => id !== activeSession._id);
+            } else {
+                // Add to archived sessions
+                updatedArchived = [...currentArchived, activeSession._id];
+            }
+
+            const updatedTheme = {
+                ...activeChatbot.theme,
+                archivedSessions: updatedArchived,
+            };
+
+            const payload = {
+                name: activeChatbot.name,
+                personalityId: activeChatbot.personalityId,
+                theme: updatedTheme,
+                content: activeChatbot.content,
+                initialMessage: activeChatbot.initialMessage,
+            };
+
+            const res = await fetch(`${apiUrl}/api/chatbot/edit/${activeChatbot._id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+                },
+                body: JSON.stringify(payload),
+            });
+
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(errData.error || "Failed to update chatbot archive settings.");
+            }
+
+            // Successfully updated database, trigger callback and close drawer
+            if (isArchivePage && onUnarchive) {
+                onUnarchive(activeSession._id);
+            } else if (!isArchivePage && onArchive) {
+                onArchive(activeSession._id);
+            }
+            setSelectedSessionId(null);
+        } catch (error) {
+            console.error("Error toggling archive status:", error);
+        } finally {
+            setArchiving(false);
+        }
     };
 
     const getBubbleRadius = (isUser: boolean) => {
@@ -91,15 +158,15 @@ export default function ChatTranscript({
                 }
             `}} />
             
-            
+            {/* Backdrop Overlay with blur */}
             <div 
                 onClick={() => setSelectedSessionId(null)}
                 className="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity overlay-anim"
             />
             
-            
+            {/* Sliding Drawer Content */}
             <div className="relative w-full max-w-xl bg-white shadow-2xl h-full flex flex-col z-10 drawer-anim">
-                
+                {/* Drawer Header */}
                 <div className="bg-white border-b border-slate-200 px-5 py-4 flex items-center justify-between shrink-0">
                     <div>
                         <div className="flex items-center gap-2">
@@ -117,15 +184,27 @@ export default function ChatTranscript({
                         </p>
                     </div>
                     
-                    <button
-                        onClick={() => setSelectedSessionId(null)}
-                        className="p-1.5 text-slate-400 hover:text-slate-950 hover:bg-slate-100 rounded-lg transition-all cursor-pointer"
-                    >
-                        <X className="h-5 w-5" />
-                    </button>
+                    <div className="flex items-center gap-2">
+                        {activeChatbot && (
+                            <button
+                                onClick={handleToggleArchive}
+                                disabled={archiving}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all cursor-pointer disabled:opacity-50"
+                            >
+                                <Archive className="h-3.5 w-3.5" />
+                                {archiving ? "Saving..." : isArchivePage ? "Unarchive" : "Archive"}
+                            </button>
+                        )}
+                        <button
+                            onClick={() => setSelectedSessionId(null)}
+                            className="p-1.5 text-slate-400 hover:text-slate-950 hover:bg-slate-100 rounded-lg transition-all cursor-pointer"
+                        >
+                            <X className="h-5 w-5" />
+                        </button>
+                    </div>
                 </div>
 
-                
+                {/* Simulated Widget Content Box */}
                 <div className="flex-1 overflow-hidden p-4 md:p-6 bg-slate-50 flex flex-col justify-center items-center">
                     <div 
                         className={`w-full h-full flex flex-col rounded-2xl border shadow-sm overflow-hidden bg-white ${
@@ -133,7 +212,7 @@ export default function ChatTranscript({
                         }`}
                         style={isMinimal ? { borderColor: themeColor } : {}}
                     >
-                        
+                        {/* Widget Header */}
                         <div className="flex items-center justify-between p-4 transition-all duration-300 shrink-0" style={headerStyle}>
                             <div className="flex items-center gap-3">
                                 <div
@@ -150,7 +229,7 @@ export default function ChatTranscript({
                             <div className="text-[10px] opacity-75 font-semibold uppercase px-2 py-0.5 rounded border border-current/30">Preview</div>
                         </div>
 
-                       
+                        {/* Widget Messages */}
                         <div className={`flex-1 overflow-y-auto p-4 flex flex-col gap-4 transition-colors duration-300 ${chatBodyClass}`} style={isBrand ? { backgroundColor: `${themeColor}05` } : {}}>
                             {loading ? (
                                 <div className="flex-1 flex flex-col items-center justify-center text-slate-400">
@@ -194,7 +273,7 @@ export default function ChatTranscript({
                             <div ref={chatEndRef} />
                         </div>
 
-                      
+                        {/* Read Only Footer */}
                         <div className="bg-slate-50 border-t border-slate-100 p-3.5 text-center text-xs text-slate-500 font-medium shrink-0 flex items-center justify-center gap-1.5">
                             <Bot className="h-4 w-4 text-slate-400" />
                             This is a read-only archive of the live conversation.
