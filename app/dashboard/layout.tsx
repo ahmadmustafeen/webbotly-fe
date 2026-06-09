@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu } from "lucide-react";
 import { Sidebar } from "./components/sidebar";
 import { Analytics } from "@vercel/analytics/next";
+import { usePathname } from "next/navigation";
 
 export default function DashboardLayout({
     children,
@@ -12,6 +13,95 @@ export default function DashboardLayout({
 }) {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [isCollapsed, setIsCollapsed] = useState(false);
+    const pathname = usePathname();
+
+    useEffect(() => {
+        const checkLimits = async () => {
+            if (typeof window === "undefined") return;
+            const getCookie = (name: string) => {
+                const value = `; ${document.cookie}`;
+                const parts = value.split(`; ${name}=`);
+                if (parts.length === 2) return parts.pop()?.split(';').shift() || '';
+                return '';
+            };
+
+            const token = getCookie("accessToken");
+            if (!token) return;
+
+            try {
+                const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
+                // 1. Fetch Chatbots
+                const botsRes = await fetch(`${apiUrl}/api/chatbot/all`, {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
+                if (!botsRes.ok) return;
+                const botsData = await botsRes.json();
+                const chatbots = botsData.chatbots || [];
+
+                // 2. Fetch Sessions
+                const sessionsRes = await fetch(`${apiUrl}/api/chatbotMessage/history`, {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
+                if (!sessionsRes.ok) return;
+                const sessionsData = await sessionsRes.json();
+                const sessions = Array.isArray(sessionsData) ? sessionsData : [];
+
+                const totalSessionsCount = sessions.length;
+                const limitReached = totalSessionsCount >= 100;
+
+                // 3. Sync chatbots' themes with current plan details
+                for (const bot of chatbots) {
+                    const botTheme = bot.theme || {};
+                    const currentLimitReached = botTheme.planLimitReached || false;
+                    const currentSessionsCount = botTheme.planSessionsCount || 0;
+                    const currentAllowedSessions = botTheme.planAllowedSessions || 100;
+
+                    if (
+                        currentLimitReached !== limitReached ||
+                        currentSessionsCount !== totalSessionsCount ||
+                        currentAllowedSessions !== 100
+                    ) {
+                        const updatedTheme = {
+                            ...botTheme,
+                            planLimitReached: limitReached,
+                            planSessionsCount: totalSessionsCount,
+                            planAllowedSessions: 100,
+                        };
+
+                        const payload = {
+                            name: bot.name,
+                            personalityId: bot.personalityId,
+                            theme: updatedTheme,
+                            content: bot.content,
+                            initialMessage: bot.initialMessage,
+                        };
+
+                        await fetch(`${apiUrl}/api/chatbot/edit/${bot._id}`, {
+                            method: "PUT",
+                            headers: {
+                                "Content-Type": "application/json",
+                                Authorization: `Bearer ${token}`,
+                            },
+                            body: JSON.stringify(payload),
+                        });
+                    }
+                }
+            } catch (error) {
+                console.error("Error in restriction limit checker:", error);
+            }
+        };
+
+        checkLimits();
+    }, [pathname]);
 
     return (
         <div className="flex h-screen overflow-hidden bg-slate-50 text-slate-900">

@@ -1,5 +1,13 @@
-import { ComingSoon } from "../components/coming-soon";
+import SubscriptionPage from "@/app/components/Subscription";
+import { cookies } from "next/headers";
+import { Suspense } from "react";
 
-export default function SubscriptionPage() {
-    return <ComingSoon title="Subscription" />;
+export default async function Page() {
+    const token = (await cookies()).get('accessToken')?.value;
+
+    return (
+        <Suspense>
+            <SubscriptionPage token={token} />
+        </Suspense>
+    );
 }
