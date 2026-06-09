@@ -1,13 +1,17 @@
 export interface Chatbot {
     _id: string;
     name: string;
+    personalityId?: string;
+    content?: any;
+    initialMessage?: string;
     theme?: {
-        activeTheme: string;
-        themeColor: string;
-        avatarStyle: string;
-        bubbleStyle: string;
-        welcomeMessage: string;
+        activeTheme?: string;
+        themeColor?: string;
+        avatarStyle?: string;
+        bubbleStyle?: string;
+        welcomeMessage?: string;
         botName?: string;
+        archivedSessions?: string[];
     };
 }
 

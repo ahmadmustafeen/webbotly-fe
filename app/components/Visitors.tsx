@@ -87,6 +87,12 @@ export default function VisitorsPage({ token }: { token?: string }) {
     const activeSession = sessions.find((s) => s._id === selectedSessionId);
     const activeChatbot = activeSession ? chatbots.find((bot) => bot._id === activeSession.chatbotId) : undefined;
 
+    
+    const archivedSessionIds = new Set(
+        chatbots.flatMap((bot) => bot.theme?.archivedSessions || [])
+    );
+    const activeSessions = sessions.filter((s) => !archivedSessionIds.has(s._id));
+
     return (
         <div className="p-6 md:p-8 lg:p-10 flex flex-col min-h-screen bg-slate-50 gap-6">
             <div className="flex flex-col gap-1">
@@ -97,7 +103,7 @@ export default function VisitorsPage({ token }: { token?: string }) {
             </div>
             
             <SessionList
-                sessions={sessions}
+                sessions={activeSessions}
                 chatbots={chatbots}
                 selectedSessionId={selectedSessionId}
                 setSelectedSessionId={setSelectedSessionId}
@@ -115,6 +121,24 @@ export default function VisitorsPage({ token }: { token?: string }) {
                 activeChatbot={activeChatbot}
                 messages={messages}
                 loading={loadingMessages}
+                token={token}
+                onArchive={(archivedSessionId) => {
+                    setChatbots((prev) =>
+                        prev.map((bot) => {
+                            if (bot._id === activeChatbot?._id) {
+                                const currentArchived = bot.theme?.archivedSessions || [];
+                                return {
+                                    ...bot,
+                                    theme: {
+                                        ...bot.theme,
+                                        archivedSessions: [...currentArchived, archivedSessionId],
+                                    },
+                                };
+                            }
+                            return bot;
+                        })
+                    );
+                }}
             />
         </div>
     );
