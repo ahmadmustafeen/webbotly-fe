@@ -20,32 +20,7 @@ interface Notification {
     isRead: boolean;
 }
 
-const initialNotifications: Notification[] = [
-    {
-        id: "1",
-        type: "success",
-        title: "Chatbot Published",
-        description: "Your 'Customer Support Bot' has been successfully published and is now live.",
-        time: "2 hours ago",
-        isRead: false,
-    },
-    {
-        id: "2",
-        type: "error",
-        title: "High Error Rate Detected",
-        description: "Your 'Sales Assistant' bot is experiencing an unusually high error rate. Please review.",
-        time: "5 hours ago",
-        isRead: false,
-    },
-    {
-        id: "3",
-        type: "warning",
-        title: "Subscription Expiring Soon",
-        description: "Your Pro plan subscription will expire in 7 days. Renew to continue using premium features.",
-        time: "1 day ago",
-        isRead: true,
-    },
-];
+const initialNotifications: Notification[] = [];
 
 export default function NotificationsPage() {
     const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);

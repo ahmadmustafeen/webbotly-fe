@@ -47,6 +47,7 @@ export function CreateChatbot({ token }: { token?: string }) {
     const [welcomeMessage, setWelcomeMessage] = useState(
         "Hello! 👋\nI'm here to help you find the right solution.\nWhat can I assist you with today?"
     );
+    const [archivedSessions, setArchivedSessions] = useState<string[]>([]);
 
 
     const fetchChatbot = async (id: string) => {
@@ -73,6 +74,7 @@ export function CreateChatbot({ token }: { token?: string }) {
             setBubbleStyle(theme.bubbleStyle)
             setThemeColor(theme.themeColor)
             setChatbotName(name)
+            setArchivedSessions(theme.archivedSessions || [])
             setUrlToCrawl(getBaseUrl(content.selectedPageUrls?.[0] ?? '').replace("https://", ""))
             setScanMode(content.selectedPageUrls.length > 1 ? 'full' : 'single')
 
@@ -132,6 +134,7 @@ export function CreateChatbot({ token }: { token?: string }) {
                     bubbleStyle: bubbleStyle,
                     welcomeMessage: welcomeMessage,
                     botName: chatbotName,
+                    archivedSessions,
                 },
                 content: contentPayload,
                 initialMessage: welcomeMessage,
